@@ -1,0 +1,16 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+build.log
+
+# Never commit the unlocked signing key. Only signing/release.keystore.enc (encrypted) belongs here.
+*.keystore
+*.jks
+!signing/release.keystore.enc

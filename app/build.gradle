@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Version and repository come from version.properties at the project root.
+def versionProps = new Properties()
+rootProject.file('version.properties').withInputStream { versionProps.load(it) }
+def appVersionName = versionProps.getProperty('VERSION_NAME').trim()
+def githubRepo = versionProps.getProperty('GITHUB_REPO').trim()
+
+// versionCode is worked out from versionName (1.2.3 -> 10203), so it always goes up
+// when the version name goes up. Android refuses an update whose versionCode is not higher.
+def parts = appVersionName.tokenize('.')
+if (parts.size() != 3 || parts.any { !(it ==~ /\d{1,2}/) }) {
+    throw new GradleException("VERSION_NAME must look like 1.0.0 with each part 0-99, got: " + appVersionName)
+}
+def appVersionCode = parts[0].toInteger() * 10000 + parts[1].toInteger() * 100 + parts[2].toInteger()
+
+def keystorePath = System.getenv('SIGNING_KEYSTORE_PATH')
+def signingPassword = System.getenv('SIGNING_PASSWORD')
+
+android {
+    namespace 'com.phoneguard.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.phoneguard.app'
+        minSdk 24
+        targetSdk 35
+        versionCode appVersionCode
+        versionName appVersionName
+        buildConfigField 'String', 'GITHUB_REPO', "\"${githubRepo}\""
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword signingPassword
+                keyAlias 'phonerokkha'
+                keyPassword signingPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding 'UTF-8'
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ফোন রক্ষা</string>
+    <string name="setup_title">সেটআপ</string>
+    <string name="report_title">পুলিশ রিপোর্ট</string>
+    <string name="log_title">কার্যক্রমের লগ</string>
+
+    <!-- Main screen -->
+    <string name="main_title">ফোনের সুরক্ষা</string>
+    <string name="main_intro">কেউ এই ফোনে নতুন সিম ঢোকালে ফোন রক্ষা চুপচাপ আপনার বিশ্বস্ত মানুষদের লোকেশনসহ এসএমএস পাঠায়। এসএমএসটি নতুন সিম থেকেই যায়, তাই চোর কোন নম্বর ব্যবহার করছে তা আপনি জেনে যাবেন। নিচের সবগুলো ঘর সবুজ করুন।</string>
+    <string name="status_heading">সুরক্ষার চেকলিস্ট</string>
+    <string name="tools_heading">টুলস</string>
+    <string name="version_label">ভার্সন %1$s</string>
+
+    <string name="st_setup">বিশ্বস্ত নম্বর ও পিন সেট করা আছে</string>
+    <string name="st_sms">এসএমএস অনুমতি (সতর্কবার্তা পাঠাতে ও কমান্ড পেতে)</string>
+    <string name="st_phone">ফোন অনুমতি (সিম বদলানো বুঝতে)</string>
+    <string name="st_sim_saved">আপনার নিজের সিম সেভ করা আছে</string>
+    <string name="st_location">লোকেশন অনুমতি</string>
+    <string name="st_location_bg">লোকেশন সবসময়ের জন্য অনুমোদিত</string>
+    <string name="st_location_on">লোকেশন (জিপিএস) চালু আছে</string>
+    <string name="st_notifications">নোটিফিকেশন অনুমোদিত</string>
+    <string name="st_battery">ব্যাটারি সেভার অ্যাপটি বন্ধ করবে না</string>
+    <string name="st_admin">ডিভাইস অ্যাডমিন চালু (LOCK কমান্ড, ভুল পিন সতর্কতা, আনইনস্টল করা কঠিন)</string>
+    <string name="st_screen_lock">স্ক্রিন লক (পিন, প্যাটার্ন বা পাসওয়ার্ড) সেট করা আছে</string>
+
+    <string name="fix_setup">এখনই সেটআপ করুন</string>
+    <string name="fix_allow">অনুমতি দিন</string>
+    <string name="fix_sim_saved">ফোনে এখন যে সিম আছে তা সেভ করুন</string>
+    <string name="fix_location_bg">সবসময়ের জন্য অনুমতি দিন</string>
+    <string name="fix_turn_on">চালু করুন</string>
+    <string name="fix_battery">অপটিমাইজ করবেন না</string>
+    <string name="fix_admin">ডিভাইস অ্যাডমিন চালু করুন</string>
+    <string name="fix_screen_lock">স্ক্রিন লক সেট করুন</string>
+
+    <string name="info_google">এই ফোনে একটি গুগল অ্যাকাউন্ট যোগ করা আছে এবং Find Hub (Find My Device) চালু আছে কিনা নিশ্চিত করুন। তাহলে ফ্যাক্টরি রিসেটের পর গুগল আপনার অ্যাকাউন্ট চাইবে, ফলে চোর ফোনটি ব্যবহার করতে পারবে না।</string>
+    <string name="btn_accounts">অ্যাকাউন্ট খুলুন</string>
+    <string name="info_autostart">শাওমি, রেডমি, অপো, রিয়েলমি, ভিভো, টেকনো, ইনফিনিক্স ইত্যাদি ফোনে ফোন রক্ষার জন্য অটো-স্টার্টও চালু করুন, নইলে ফোন এটিকে ব্যাকগ্রাউন্ডে বন্ধ করে দিতে পারে।</string>
+    <string name="btn_autostart">অটো-স্টার্ট সেটিংস খুলুন</string>
+    <string name="info_restricted">অ্যান্ড্রয়েড যদি বলে অনুমতিটি সীমাবদ্ধ (restricted): অ্যাপ ইনফো খুলুন, উপরে ডানে তিন ফোঁটায় চাপুন, Allow restricted settings বেছে নিন, তারপর আবার অনুমতি দিন।</string>
+    <string name="btn_app_info">অ্যাপ ইনফো খুলুন</string>
+
+    <string name="banner_new_sim">এই ফোনে একটি নতুন সিম (%1$s) পাওয়া গেছে এবং আপনার বিশ্বস্ত মানুষদের জানানো হয়েছে। এটি আপনার নিজের সিম হলে পিন দিয়ে নিশ্চিত করুন।</string>
+    <string name="btn_trust_sim">এটি আমার সিম</string>
+    <string name="banner_lost">লস্ট মোড চালু। ফোনটি প্রায় প্রতি ঘণ্টায় আপনার বিশ্বস্ত মানুষদের লোকেশন পাঠাচ্ছে।</string>
+    <string name="btn_lost_off">লস্ট মোড বন্ধ করুন</string>
+
+    <string name="btn_setup">সেটআপ: নম্বর, পিন, আইএমইআই</string>
+    <string name="btn_test">টেস্ট সতর্কবার্তা পাঠান</string>
+    <string name="btn_commands">এসএমএস কমান্ড (কীভাবে ব্যবহার করবেন)</string>
+    <string name="btn_report">পুলিশ রিপোর্ট তৈরি করুন</string>
+    <string name="btn_log">কার্যক্রমের লগ</string>
+    <string name="btn_update">আপডেট আছে কিনা দেখুন</string>
+
+    <string name="commands_help">যেকোনো ফোন থেকে এই ফোনের ভেতরের সিমের নম্বরে নিচের যেকোনো এসএমএস পাঠান। 1234 এর জায়গায় আপনার পিন দিন।\n\nLOCATE 1234\nলোকেশন ফেরত পাঠায়।\n\nALARM 1234\n১ মিনিট জোরে অ্যালার্ম বাজায়, সাইলেন্ট থাকলেও।\n\nLOCK 1234\nস্ক্রিন লক করে (ডিভাইস অ্যাডমিন লাগবে)।\n\nLOST 1234\nলস্ট মোড: প্রায় প্রতি ঘণ্টায় লোকেশন পাঠায়।\n\nFOUND 1234\nলস্ট মোড বন্ধ করে।\n\nচোর নতুন সিম ঢোকালে আপনার বিশ্বস্ত মানুষরা সেই নতুন নম্বর থেকে সতর্কবার্তা পাবেন। কমান্ডগুলো সেই নম্বরে পাঠান।\n\nএক ঘণ্টায় ৫ বার ভুল পিন দিলে সেই ঘণ্টার বাকি সময় কমান্ড কাজ করবে না।</string>
+
+    <string name="dialog_test">আপনার %1$d জন বিশ্বস্ত মানুষকে এই ফোনের লোকেশনসহ একটি টেস্ট এসএমএস পাঠাবেন? সাধারণ এসএমএস চার্জ কাটবে।</string>
+    <string name="send">পাঠান</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="later">পরে</string>
+
+    <string name="dialog_location_bg">পরের স্ক্রিনে Allow all the time (সবসময় অনুমতি) বেছে নিন। এটি না দিলে অ্যাপ বন্ধ থাকা অবস্থায় ফোন লোকেশন পাঠাতে পারবে না।</string>
+    <string name="dialog_denied">অনুমতি দেওয়া হয়নি। অ্যাপ ইনফোর Permissions অংশ থেকে অনুমতি দিতে পারেন।</string>
+    <string name="dialog_denied_sms">এসএমএস অনুমতি দেওয়া হয়নি। প্লে স্টোরের বাইরে থেকে ইনস্টল করা অ্যাপের জন্য অ্যান্ড্রয়েড এটি আটকে রাখে: অ্যাপ ইনফো খুলুন, উপরে ডানে তিন ফোঁটায় চাপুন, Allow restricted settings বেছে নিন, তারপর Permissions খুলে এসএমএস অনুমতি দিন।</string>
+
+    <string name="toast_wrong_pin">ভুল পিন</string>
+    <string name="toast_sim_trusted">সেভ হয়েছে। এই সিমটি এখন বিশ্বস্ত।</string>
+    <string name="toast_no_sim">ফোনে কোনো সিম পাওয়া যায়নি।</string>
+    <string name="toast_location_first">আগে লোকেশন অনুমতি দিন।</string>
+    <string name="toast_setup_first">আগে সেটআপ শেষ করুন।</string>
+    <string name="toast_sms_first">আগে এসএমএস অনুমতি দিন।</string>
+    <string name="toast_test_sending">টেস্ট সতর্কবার্তা পাঠানো হচ্ছে। আপনার পরিচিতদের জিজ্ঞেস করুন পৌঁছেছে কিনা।</string>
+    <string name="toast_checking">আপডেট খোঁজা হচ্ছে</string>
+    <string name="toast_up_to_date">আপনার কাছে সর্বশেষ ভার্সন আছে।</string>
+    <string name="toast_update_error">আপডেট দেখা যায়নি। ইন্টারনেট সংযোগ দেখুন।</string>
+    <string name="cannot_open">এই ফোনে এই স্ক্রিনটি নেই।</string>
+
+    <!-- Updates -->
+    <string name="dialog_update_title">নতুন ভার্সন %1$s</string>
+    <string name="dialog_update_text">আপনার কাছে ভার্সন %1$s আছে। নতুন ভার্সন এখনই ইনস্টল করবেন? আপনার সেটিংস থেকে যাবে।</string>
+    <string name="btn_install">ইনস্টল</string>
+    <string name="dialog_allow_install">আপডেট ইনস্টল করতে ফোন রক্ষাকে অ্যাপ ইনস্টলের অনুমতি দিন। পরের স্ক্রিনে Allow from this source চালু করুন, তারপর ফিরে এসে আবার ইনস্টল চাপুন।</string>
+    <string name="downloading">আপডেট ডাউনলোড হচ্ছে: %1$d%%</string>
+    <string name="update_failed">আপডেট ইনস্টল করা যায়নি। পরে আবার চেষ্টা করুন।</string>
+
+    <!-- Setup -->
+    <string name="setup_intro">বিশ্বস্ত মানুষ হলেন পরিবার বা বন্ধু, যারা সতর্কবার্তা এসএমএস পাবেন। তাদের আপনার পিন জানিয়ে রাখুন, যাতে তারা ফোনে কমান্ড পাঠাতে পারেন।</string>
+    <string name="label_current_pin">বর্তমান পিন (কিছু বদলাতে লাগবে)</string>
+    <string name="label_owner">আপনার নাম</string>
+    <string name="hint_owner">সতর্কবার্তা এসএমএসে যে নাম থাকবে</string>
+    <string name="label_contacts">বিশ্বস্ত নম্বর</string>
+    <string name="help_contacts">আপনি ছাড়া অন্য মানুষের নম্বর, যেমন 01712345678। অন্তত একটি।</string>
+    <string name="hint_contact">নম্বর %1$d</string>
+    <string name="label_pin">গোপন পিন</string>
+    <string name="label_new_pin_optional">নতুন পিন (পুরোনোটি রাখতে খালি রাখুন)</string>
+    <string name="help_pin">৪ থেকে ৮ সংখ্যা। স্ক্রিন লকের পিন ব্যবহার করবেন না।</string>
+    <string name="hint_pin">পিন</string>
+    <string name="hint_pin_again">পিন আবার লিখুন</string>
+    <string name="label_imei">আইএমইআই নম্বর (পুলিশের জন্য)</string>
+    <string name="help_imei">দেখতে *#06# ডায়াল করুন, অথবা ফোনের বাক্সে দেখুন। এগুলো সতর্কবার্তা এসএমএসে যোগ হবে।</string>
+    <string name="hint_imei1">আইএমইআই ১ (১৫ সংখ্যা)</string>
+    <string name="hint_imei2">আইএমইআই ২ (১৫ সংখ্যা)</string>
+    <string name="btn_save">সেভ করুন</string>
+    <string name="toast_bad_number">এটি ফোন নম্বর মনে হচ্ছে না: %1$s</string>
+    <string name="toast_need_contact">অন্তত একটি বিশ্বস্ত নম্বর দিন।</string>
+    <string name="toast_bad_pin">পিন ৪ থেকে ৮ সংখ্যার হতে হবে।</string>
+    <string name="toast_pin_mismatch">দুটি পিন মিলছে না।</string>
+    <string name="toast_bad_imei">আইএমইআই ঠিক ১৫ সংখ্যার হতে হবে।</string>
+    <string name="toast_saved">সেভ হয়েছে</string>
+
+    <!-- Log -->
+    <string name="log_intro">এই ফোনে অ্যাপটি যা যা করেছে, নতুনগুলো আগে।</string>
+    <string name="btn_clear_log">লগ মুছে ফেলুন</string>
+    <string name="dialog_clear_log">সব লগ মুছে ফেলবেন?</string>
+    <string name="log_empty">এখনো কিছু নেই।</string>
+
+    <!-- Report -->
+    <string name="report_intro">এটি পূরণ করে আপনার জিডিসহ থানা বা এপিবিএন সাইবার টিমকে দিন। আপনার পরিচিতরা যে সতর্কবার্তা এসএমএস পেয়েছেন তা পেস্ট করুন। আগে অনলাইনে জিডি করে নিতে পারেন।</string>
+    <string name="btn_online_gd">অনলাইনে জিডি করুন (বাংলাদেশ পুলিশ)</string>
+    <string name="r_owner">মালিকের নাম</string>
+    <string name="r_model">ফোনের ব্র্যান্ড ও মডেল</string>
+    <string name="r_when">হারানোর তারিখ ও সময়</string>
+    <string name="r_where">হারানোর স্থান</string>
+    <string name="r_gd">জিডি নম্বর</string>
+    <string name="r_station">থানা</string>
+    <string name="r_alerts">প্রাপ্ত সতর্কবার্তা এসএমএস (এখানে পেস্ট করুন)</string>
+    <string name="btn_share_report">রিপোর্ট শেয়ার করুন</string>
+
+    <!-- Notifications and device admin -->
+    <string name="channel_guard">সুরক্ষা চলছে</string>
+    <string name="channel_alert">নিরাপত্তা সতর্কতা</string>
+    <string name="notif_working">ফোনের নিরাপত্তা দেখা হচ্ছে</string>
+    <string name="notif_new_sim_title">নতুন সিম শনাক্ত হয়েছে</string>
+    <string name="notif_new_sim_text">%1$s। এটি আপনার সিম হলে চাপুন।</string>
+    <string name="admin_explanation">এতে ফোন রক্ষা এসএমএস দিয়ে স্ক্রিন লক করতে পারে, ভুল স্ক্রিন লক দিলে আপনার পরিচিতদের জানাতে পারে, এবং অ্যাপটি আনইনস্টল করা কঠিন হয়।</string>
+    <string name="admin_disable_warning">এটি বন্ধ করলে চোর সহজেই ফোন রক্ষা মুছে ফেলতে পারবে।</string>
+</resources>

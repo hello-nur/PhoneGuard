@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhoneGuard</string>
+    <string name="setup_title">Setup</string>
+    <string name="report_title">Police report</string>
+    <string name="log_title">Activity log</string>
+
+    <!-- Main screen -->
+    <string name="main_title">Phone protection</string>
+    <string name="main_intro">If someone puts a new SIM in this phone, PhoneGuard quietly sends an SMS with the location to your trusted contacts. The SMS comes from the new SIM, so you get the number the thief is using. Make every item below green.</string>
+    <string name="status_heading">Protection checklist</string>
+    <string name="tools_heading">Tools</string>
+    <string name="version_label">Version %1$s</string>
+
+    <string name="st_setup">Trusted contacts and PIN are set</string>
+    <string name="st_sms">SMS permission (to send alerts and receive commands)</string>
+    <string name="st_phone">Phone permission (to see when the SIM changes)</string>
+    <string name="st_sim_saved">Your own SIM card is saved</string>
+    <string name="st_location">Location permission</string>
+    <string name="st_location_bg">Location allowed all the time</string>
+    <string name="st_location_on">Location (GPS) is turned on</string>
+    <string name="st_notifications">Notifications allowed</string>
+    <string name="st_battery">Battery saver will not stop the app</string>
+    <string name="st_admin">Device admin is on (LOCK command, wrong-PIN alert, harder to uninstall)</string>
+    <string name="st_screen_lock">Screen lock (PIN, pattern or password) is set</string>
+
+    <string name="fix_setup">Set up now</string>
+    <string name="fix_allow">Allow</string>
+    <string name="fix_sim_saved">Save the SIM that is in the phone now</string>
+    <string name="fix_location_bg">Allow all the time</string>
+    <string name="fix_turn_on">Turn on</string>
+    <string name="fix_battery">Do not optimize</string>
+    <string name="fix_admin">Turn on device admin</string>
+    <string name="fix_screen_lock">Set a screen lock</string>
+
+    <string name="info_google">Also make sure a Google account is added to this phone and Find Hub (Find My Device) is on. After a factory reset, Google then asks for your account, so a thief cannot use the phone.</string>
+    <string name="btn_accounts">Open accounts</string>
+    <string name="info_autostart">On Xiaomi, Redmi, Oppo, Realme, Vivo, Tecno, Infinix and similar phones, also allow Auto-start for PhoneGuard, or the phone may stop it in the background.</string>
+    <string name="btn_autostart">Open auto-start settings</string>
+    <string name="info_restricted">If Android says a permission is restricted: open App info, tap the three dots at the top right, choose Allow restricted settings, then allow the permission again.</string>
+    <string name="btn_app_info">Open app info</string>
+
+    <string name="banner_new_sim">A new SIM (%1$s) was found in this phone and your trusted contacts were alerted. If this is your own SIM, confirm it with your PIN.</string>
+    <string name="btn_trust_sim">This is my SIM</string>
+    <string name="banner_lost">Lost mode is ON. The phone sends its location to your trusted contacts about every hour.</string>
+    <string name="btn_lost_off">Turn off Lost mode</string>
+
+    <string name="btn_setup">Setup: contacts, PIN, IMEI</string>
+    <string name="btn_test">Send a test alert</string>
+    <string name="btn_commands">SMS commands (how to use)</string>
+    <string name="btn_report">Make a police report</string>
+    <string name="btn_log">Activity log</string>
+    <string name="btn_update">Check for updates</string>
+
+    <string name="commands_help">From any phone, send one of these SMS to the number of the SIM inside this phone. Use your PIN in place of 1234.\n\nLOCATE 1234\nReplies with the location.\n\nALARM 1234\nRings a loud alarm for 1 minute, even on silent.\n\nLOCK 1234\nLocks the screen (needs device admin).\n\nLOST 1234\nLost mode: sends the location about every hour.\n\nFOUND 1234\nStops Lost mode.\n\nIf the thief puts in a new SIM, your trusted contacts get an alert SMS from that new number. Send the commands to that number.\n\nAfter 5 wrong PINs in an hour, commands are ignored for the rest of that hour.</string>
+
+    <string name="dialog_test">Send a test SMS with this phone\'s location to your %1$d trusted contact(s)? Normal SMS charges apply.</string>
+    <string name="send">Send</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="later">Later</string>
+
+    <string name="dialog_location_bg">On the next screen choose Allow all the time. Without it, the phone cannot send its location while the app is closed.</string>
+    <string name="dialog_denied">The permission was not given. You can allow it in App info, under Permissions.</string>
+    <string name="dialog_denied_sms">The SMS permission was not given. Android blocks it for apps installed outside the Play Store until you allow it: open App info, tap the three dots at the top right, choose Allow restricted settings, then open Permissions and allow SMS.</string>
+
+    <string name="toast_wrong_pin">Wrong PIN</string>
+    <string name="toast_sim_trusted">Saved. This SIM is now trusted.</string>
+    <string name="toast_no_sim">No SIM card found in the phone.</string>
+    <string name="toast_location_first">Allow location first.</string>
+    <string name="toast_setup_first">Finish the setup first.</string>
+    <string name="toast_sms_first">Allow the SMS permission first.</string>
+    <string name="toast_test_sending">Sending the test alert. Ask your contacts if it arrived.</string>
+    <string name="toast_checking">Checking for updates</string>
+    <string name="toast_up_to_date">You have the newest version.</string>
+    <string name="toast_update_error">Could not check for updates. Check the internet connection.</string>
+    <string name="cannot_open">This screen is not available on this phone.</string>
+
+    <!-- Updates -->
+    <string name="dialog_update_title">New version %1$s</string>
+    <string name="dialog_update_text">You have version %1$s. Install the new version now? Your settings are kept.</string>
+    <string name="btn_install">Install</string>
+    <string name="dialog_allow_install">To install updates, allow PhoneGuard to install apps. On the next screen turn on Allow from this source, then come back and tap Install again.</string>
+    <string name="downloading">Downloading the update: %1$d%%</string>
+    <string name="update_failed">The update could not be installed. Try again later.</string>
+
+    <!-- Setup -->
+    <string name="setup_intro">Trusted contacts are family or friends who will get the alert SMS. Tell them your PIN, so they can send commands to the phone.</string>
+    <string name="label_current_pin">Current PIN (needed to change anything)</string>
+    <string name="label_owner">Your name</string>
+    <string name="hint_owner">Name shown in the alert SMS</string>
+    <string name="label_contacts">Trusted contacts</string>
+    <string name="help_contacts">Numbers of people other than you, for example 01712345678. At least one.</string>
+    <string name="hint_contact">Contact %1$d phone number</string>
+    <string name="label_pin">Secret PIN</string>
+    <string name="label_new_pin_optional">New PIN (leave empty to keep the old one)</string>
+    <string name="help_pin">4 to 8 digits. Do not use your screen lock PIN.</string>
+    <string name="hint_pin">PIN</string>
+    <string name="hint_pin_again">Type the PIN again</string>
+    <string name="label_imei">IMEI numbers (for the police)</string>
+    <string name="help_imei">Dial *#06# to see them, or look on the phone box. They are added to the alert SMS.</string>
+    <string name="hint_imei1">IMEI 1 (15 digits)</string>
+    <string name="hint_imei2">IMEI 2 (15 digits)</string>
+    <string name="btn_save">Save</string>
+    <string name="toast_bad_number">This does not look like a phone number: %1$s</string>
+    <string name="toast_need_contact">Add at least one trusted contact.</string>
+    <string name="toast_bad_pin">The PIN must be 4 to 8 digits.</string>
+    <string name="toast_pin_mismatch">The two PINs are not the same.</string>
+    <string name="toast_bad_imei">An IMEI must be exactly 15 digits.</string>
+    <string name="toast_saved">Saved</string>
+
+    <!-- Log -->
+    <string name="log_intro">Everything the app did on this phone, newest first.</string>
+    <string name="btn_clear_log">Clear the log</string>
+    <string name="dialog_clear_log">Delete all log entries?</string>
+    <string name="log_empty">Nothing here yet.</string>
+
+    <!-- Report -->
+    <string name="report_intro">Fill this in and share it with the police station or the APBn cyber team, together with your GD. Paste the alert SMS that your contacts received. You can file a GD online first.</string>
+    <string name="btn_online_gd">File a GD online (Bangladesh Police)</string>
+    <string name="r_owner">Owner name</string>
+    <string name="r_model">Phone brand and model</string>
+    <string name="r_when">Date and time lost</string>
+    <string name="r_where">Place where it was lost</string>
+    <string name="r_gd">GD number</string>
+    <string name="r_station">Police station</string>
+    <string name="r_alerts">Alert SMS received (paste here)</string>
+    <string name="btn_share_report">Share the report</string>
+
+    <!-- Notifications and device admin -->
+    <string name="channel_guard">Protection running</string>
+    <string name="channel_alert">Security alerts</string>
+    <string name="notif_working">Checking the phone security</string>
+    <string name="notif_new_sim_title">New SIM card detected</string>
+    <string name="notif_new_sim_text">%1$s. Tap if this is your SIM.</string>
+    <string name="admin_explanation">Lets PhoneGuard lock the screen by SMS, alert your contacts after wrong screen-lock attempts, and makes it harder to uninstall the app.</string>
+    <string name="admin_disable_warning">Turning this off makes it easy for a thief to remove PhoneGuard.</string>
+</resources>
