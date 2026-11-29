@@ -21,16 +21,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Get the code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Show compile errors as annotations
         run: echo "::add-matcher::.github/matchers/android.json"
@@ -92,7 +92,7 @@ jobs:
           cp "$APK" "PhoneGuard-v${{ steps.ver.outputs.name }}.apk"
 
       - name: Keep the APK with this run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: PhoneGuard-v${{ steps.ver.outputs.name }}
           path: PhoneGuard-v${{ steps.ver.outputs.name }}.apk
