@@ -27,36 +27,42 @@ public class ReportActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        LinearLayout page = Ui.page(this);
-        page.addView(Ui.body(this, getString(R.string.report_intro)));
-        page.addView(Ui.button(this, getString(R.string.btn_online_gd), v ->
+        LinearLayout page = Ui.screen(this, getString(R.string.report_title), true);
+        page.addView(Ui.notice(this, R.drawable.ic_info, Ui.INFO, Ui.INFO_BG,
+                getString(R.string.report_title), getString(R.string.report_intro)));
+        page.addView(Ui.secondaryButton(this, getString(R.string.btn_online_gd), v ->
                 Ui.open(this, new Intent(Intent.ACTION_VIEW, Uri.parse("https://gd.police.gov.bd")))));
+        LinearLayout form = Ui.card(this);
+        page.addView(form);
 
         int text = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES;
         int number = InputType.TYPE_CLASS_NUMBER;
 
-        name = add(page, R.string.r_owner, text);
+        name = add(form, R.string.r_owner, text);
         name.setText(Prefs.owner(this));
-        model = add(page, R.string.r_model, text);
+        model = add(form, R.string.r_model, text);
         model.setText(Build.MANUFACTURER + " " + Build.MODEL);
-        imei1 = add(page, R.string.hint_imei1, number);
+        imei1 = add(form, R.string.hint_imei1, number);
         imei1.setText(Prefs.imei1(this));
-        imei2 = add(page, R.string.hint_imei2, number);
+        imei2 = add(form, R.string.hint_imei2, number);
         imei2.setText(Prefs.imei2(this));
-        when = add(page, R.string.r_when, text);
-        where = add(page, R.string.r_where, text);
-        gd = add(page, R.string.r_gd, text);
-        station = add(page, R.string.r_station, text);
-        alerts = add(page, R.string.r_alerts, text | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        when = add(form, R.string.r_when, text);
+        where = add(form, R.string.r_where, text);
+        gd = add(form, R.string.r_gd, text);
+        station = add(form, R.string.r_station, text);
+        alerts = add(form, R.string.r_alerts, text | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 
-        page.addView(Ui.button(this, getString(R.string.btn_share_report), v -> share()));
+        page.addView(Ui.primaryButton(this, getString(R.string.btn_share_report), v -> share()));
     }
 
-    private EditText add(LinearLayout page, int labelRes, int type) {
-        page.addView(Ui.label(this, getString(labelRes)));
-        EditText e = Ui.field(this, getString(labelRes), type);
-        page.addView(e);
-        return e;
+    @Override
+    protected void onResume() {
+        super.onResume();
+        AppLock.guard(this);
+    }
+
+    private EditText add(LinearLayout form, int labelRes, int type) {
+        return Ui.input(form, getString(labelRes), "", type);
     }
 
     private static String v(EditText e) {

@@ -61,8 +61,9 @@ final class Messages {
         return "PhoneGuard LOST MODE: " + owner(c) + "'s phone. " + location(l) + imei(c);
     }
 
-    static String wrongPin(Context c, int fails, Location l) {
-        return "PhoneGuard ALERT: someone entered a wrong screen lock " + fails + " times on "
+    static String wrongPin(Context c, int fails, boolean appPin, Location l) {
+        String what = appPin ? "PhoneGuard PIN" : "screen lock";
+        return "PhoneGuard ALERT: someone entered a wrong " + what + " " + fails + " times on "
                 + owner(c) + "'s phone. " + location(l);
     }
 

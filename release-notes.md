@@ -1,8 +1,8 @@
-PhoneGuard 1.1.0
+PhoneGuard 1.2.0
 
-- NEW: email alerts through Gmail. They go over mobile data or Wi-Fi, so they arrive even when
-  the thief's SIM has no SMS balance. Waiting emails are sent as soon as the phone is online.
-- The email has: the new SIM and operator, the SIM's own number (when the SIM stores it),
-  the location with a map link, the public IP address with the exact time (police can ask the
-  operator who used it), Wi-Fi name, battery, phone model and IMEI.
-- Setup has a "Send a test email now" button that tells you at once if the Gmail App password works.
+- NEW: App lock. PhoneGuard now asks for your PIN every time it opens, so a person who unlocks
+  the phone cannot change the contacts or turn the protection off. 3 wrong PINs send an alert
+  to your contacts with the location.
+- NEW DESIGN: a clean, modern look with a protection score, quick actions and a clear checklist.
+- EASIER EMAIL: no Gmail password any more. Just tap "Choose a Gmail from this phone" (or type
+  any email). Alerts are sent by the PhoneGuard mail service.

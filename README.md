@@ -15,7 +15,8 @@ and both IMEI numbers. Give that SMS to the police along with your GD.
 | Feature | How |
 | --- | --- |
 | New SIM alert | SMS to up to 3 trusted contacts, with location and IMEI, sent from the new SIM |
-| Email alert | Gmail email with SIM, number (if stored on the SIM), location, IP address, IMEI; works without SMS balance |
+| Email alert | Email with SIM, number (if stored on the SIM), location, IP address, IMEI; works without SMS balance; no password needed |
+| App lock | PhoneGuard asks for the PIN every time it opens; 3 wrong PINs send an alert |
 | Lost mode | Turns on by itself after a new SIM; location about every hour |
 | Wrong screen lock | Alert after 3 wrong tries (device admin) |
 | Police report | Fills a bilingual report to share with the thana or APBn cyber team |
@@ -40,7 +41,8 @@ OTP codes. Remote commands will come later through the website, over the interne
   instead; if the phone is offline, the email waits and goes out when it is online.
 - Many SIMs in Bangladesh do not store their own number, so the email may not show it. The SMS
   alert always shows it (as the sender), and the police can get it from the operator.
-- Email uses a Google App password stored on the phone. Use a separate Gmail account for it.
+- Email goes through the PhoneGuard mail service (`server/`), a free Google Apps Script on the
+  developer's Google account (about 90 emails a day). See `server/README.md`.
 - A factory reset removes the app. Google's reset protection still locks the phone, and the
   IMEI does not change, so police tracking through the GD still works.
 - Location needs GPS turned on. Indoors it may only be approximate.

@@ -33,10 +33,13 @@ final class Prefs {
     private static final String K_LOST_LAST = "lost_last_sent";
     private static final String K_LOST_TICKS = "lost_ticks";
     private static final String K_WRONG_PIN_LAST = "wrong_pin_last";
-    private static final String K_MAIL_USER = "mail_user";
-    private static final String K_MAIL_PASS = "mail_pass";
     private static final String K_MAIL_TO = "mail_to";
     private static final String K_MAIL_PENDING = "mail_pending";
+    private static final String K_RELAY_URL = "relay_url";
+    private static final String K_RELAY_KEY = "relay_key";
+    private static final String K_PIN_LEN = "pin_len";
+    private static final String K_APP_FAILS = "app_pin_fails";
+    private static final String K_APP_WAIT = "app_pin_wait";
 
     private Prefs() {
     }
@@ -97,6 +100,7 @@ final class Prefs {
         e.putString(K_IMEI2, imei2);
         if (newPin != null) {
             e.putString(K_PIN_HASH, hash(newPin));
+            e.putInt(K_PIN_LEN, newPin.length());
         }
         e.putBoolean(K_SETUP, true);
         e.commit();
@@ -204,38 +208,57 @@ final class Prefs {
 
     // ---- Email alerts ----
 
+    /** Email alerts are on when at least one address is set. */
     static boolean mailConfigured(Context c) {
-        return !mailUser(c).isEmpty() && !mailPass(c).isEmpty();
+        return !mailTo(c).isEmpty();
     }
 
-    static String mailUser(Context c) {
-        return sp(c).getString(K_MAIL_USER, "");
-    }
-
-    static String mailPass(Context c) {
-        return sp(c).getString(K_MAIL_PASS, "");
-    }
-
-    /** Who gets the alert emails. If nobody is set, the Gmail account itself. */
     static List<String> mailTo(Context c) {
-        List<String> to = Mailer.splitAddresses(sp(c).getString(K_MAIL_TO, ""));
-        if (to.isEmpty() && !mailUser(c).isEmpty()) {
-            to.add(mailUser(c));
-        }
-        return to;
+        return Mailer.splitAddresses(sp(c).getString(K_MAIL_TO, ""));
     }
 
     static String mailToRaw(Context c) {
         return sp(c).getString(K_MAIL_TO, "");
     }
 
-    /** Empty user turns email alerts off. */
-    static void saveMail(Context c, String user, String pass, String to) {
-        sp(c).edit()
-                .putString(K_MAIL_USER, user)
-                .putString(K_MAIL_PASS, pass)
-                .putString(K_MAIL_TO, to)
-                .commit();
+    static void saveMailTo(Context c, String to) {
+        sp(c).edit().putString(K_MAIL_TO, to).commit();
+    }
+
+    static String relayUrl(Context c) {
+        return sp(c).getString(K_RELAY_URL, "");
+    }
+
+    static String relayKey(Context c) {
+        return sp(c).getString(K_RELAY_KEY, "");
+    }
+
+    static void saveRelay(Context c, String url, String key) {
+        sp(c).edit().putString(K_RELAY_URL, url).putString(K_RELAY_KEY, key).commit();
+    }
+
+    // ---- App lock ----
+
+    static int pinLength(Context c) {
+        return sp(c).getInt(K_PIN_LEN, 0);
+    }
+
+    static int addAppPinFail(Context c) {
+        int n = sp(c).getInt(K_APP_FAILS, 0) + 1;
+        sp(c).edit().putInt(K_APP_FAILS, n).commit();
+        return n;
+    }
+
+    static void resetAppPinFails(Context c) {
+        sp(c).edit().putInt(K_APP_FAILS, 0).putLong(K_APP_WAIT, 0L).commit();
+    }
+
+    static long appPinWaitUntil(Context c) {
+        return sp(c).getLong(K_APP_WAIT, 0L);
+    }
+
+    static void setAppPinWaitUntil(Context c, long elapsedRealtime) {
+        sp(c).edit().putLong(K_APP_WAIT, elapsedRealtime).commit();
     }
 
     static String pendingMail(Context c) {

@@ -6,38 +6,25 @@
     <string name="log_title">Activity log</string>
 
     <!-- Main screen -->
-    <string name="main_title">Phone protection</string>
-    <string name="main_intro">If someone puts a new SIM in this phone, PhoneGuard quietly sends an SMS with the location to your trusted contacts. The SMS comes from the new SIM, so you get the number the thief is using. Make every item below green.</string>
     <string name="status_heading">Protection checklist</string>
-    <string name="tools_heading">Tools</string>
     <string name="version_label">Version %1$s</string>
 
-    <string name="st_setup">Trusted contacts and PIN are set</string>
-    <string name="st_sms">SMS permission (to send alerts)</string>
-    <string name="st_phone">Phone permission (to see when the SIM changes)</string>
-    <string name="st_sim_saved">Your own SIM card is saved</string>
-    <string name="st_location">Location permission</string>
-    <string name="st_location_bg">Location allowed all the time</string>
-    <string name="st_location_on">Location (GPS) is turned on</string>
-    <string name="st_notifications">Notifications allowed</string>
-    <string name="st_battery">Battery saver will not stop the app</string>
-    <string name="st_admin">Device admin is on (wrong screen-lock alert, harder to uninstall)</string>
-    <string name="st_screen_lock">Screen lock (PIN, pattern or password) is set</string>
+    <string name="st_setup">Trusted contacts and PIN</string>
+    <string name="st_sms">SMS alerts</string>
+    <string name="st_phone">SIM change detection</string>
+    <string name="st_sim_saved">Your SIM is saved</string>
+    <string name="st_location">Location</string>
+    <string name="st_location_bg">Location in the background</string>
+    <string name="st_location_on">GPS turned on</string>
+    <string name="st_notifications">Notifications</string>
+    <string name="st_battery">Battery saver exception</string>
+    <string name="st_admin">Device admin</string>
+    <string name="st_screen_lock">Screen lock</string>
 
-    <string name="fix_setup">Set up now</string>
+    <string name="fix_setup">Set up</string>
     <string name="fix_allow">Allow</string>
-    <string name="fix_sim_saved">Save the SIM that is in the phone now</string>
-    <string name="fix_location_bg">Allow all the time</string>
     <string name="fix_turn_on">Turn on</string>
-    <string name="fix_battery">Do not optimize</string>
-    <string name="fix_admin">Turn on device admin</string>
-    <string name="fix_screen_lock">Set a screen lock</string>
 
-    <string name="info_google">Also make sure a Google account is added to this phone and Find Hub (Find My Device) is on. After a factory reset, Google then asks for your account, so a thief cannot use the phone.</string>
-    <string name="btn_accounts">Open accounts</string>
-    <string name="info_autostart">On Xiaomi, Redmi, Oppo, Realme, Vivo, Tecno, Infinix and similar phones, also allow Auto-start for PhoneGuard, or the phone may stop it in the background.</string>
-    <string name="btn_autostart">Open auto-start settings</string>
-    <string name="info_restricted">If Android says a permission is restricted: open App info, tap the three dots at the top right, choose Allow restricted settings, then allow the permission again.</string>
     <string name="btn_app_info">Open app info</string>
 
     <string name="banner_new_sim">A new SIM (%1$s) was found in this phone and your trusted contacts were alerted. If this is your own SIM, confirm it with your PIN.</string>
@@ -45,10 +32,6 @@
     <string name="banner_lost">Lost mode is ON. The phone sends its location to your trusted contacts about every hour.</string>
     <string name="btn_lost_off">Turn off Lost mode</string>
 
-    <string name="btn_setup">Setup: contacts, PIN, IMEI</string>
-    <string name="btn_test">Send a test alert</string>
-    <string name="btn_report">Make a police report</string>
-    <string name="btn_log">Activity log</string>
     <string name="btn_update">Check for updates</string>
 
 
@@ -83,7 +66,6 @@
     <string name="update_failed">The update could not be installed. Try again later.</string>
 
     <!-- Setup -->
-    <string name="setup_intro">Trusted contacts are family or friends who will get the alert SMS. Tell them about PhoneGuard, so they know what to do when an alert arrives.</string>
     <string name="label_current_pin">Current PIN (needed to change anything)</string>
     <string name="label_owner">Your name</string>
     <string name="hint_owner">Name shown in the alert SMS</string>
@@ -135,20 +117,58 @@
     <string name="admin_disable_warning">Turning this off makes it easy for a thief to remove PhoneGuard.</string>
 
     <!-- Email alerts -->
-    <string name="st_email">Email alerts set up (work without SMS balance, over mobile data or Wi-Fi)</string>
-    <string name="fix_email">Set up email</string>
+    <string name="st_email">Email alerts</string>
     <string name="dialog_test_email">A test email with all the details is also sent.</string>
-    <string name="label_email">Email alerts (Gmail)</string>
-    <string name="help_email">Alerts also go by email over mobile data or Wi-Fi, so they arrive even when the SIM has no SMS balance. The email has the new SIM, its number when the SIM stores it, the location, the internet IP address and the IMEI.\n\nYou need a Google App password, not your normal password: turn on 2-Step Verification in your Google account, open App passwords, create one named PhoneGuard and type the 16 letters below. Best: use a separate Gmail account just for PhoneGuard.</string>
-    <string name="btn_app_passwords">Open Google App passwords</string>
-    <string name="hint_mail_user">Gmail address that sends the alerts</string>
-    <string name="hint_mail_pass">App password (16 letters)</string>
-    <string name="hint_mail_to">Send alerts to (emails, comma separated; empty = same Gmail)</string>
+    <string name="label_email">Email alerts</string>
+    <string name="help_email">Alerts also arrive by email over mobile data or Wi-Fi, even when the SIM has no SMS balance. Use an email you can open on another phone or computer. No password needed.</string>
+    <string name="hint_mail_to">name@gmail.com</string>
     <string name="btn_test_email">Send a test email now</string>
-    <string name="toast_bad_mail_user">Type a full Gmail address, like name@gmail.com</string>
-    <string name="toast_bad_mail_pass">The App password must be 16 letters (spaces are fine)</string>
     <string name="toast_bad_mail_to">This does not look like an email address: %1$s</string>
     <string name="toast_sending_email">Sending the test email</string>
     <string name="dialog_email_ok">Test email sent. Check the inbox (and the Spam folder).</string>
     <string name="dialog_email_failed">The test email could not be sent: %1$s</string>
+    <string name="sub_setup">Who gets the alerts, and your secret PIN</string>
+    <string name="sub_sms">Allow sending SMS alerts</string>
+    <string name="sub_phone">Lets PhoneGuard notice a new SIM</string>
+    <string name="sub_sim_saved">Save the SIM that is in the phone now</string>
+    <string name="sub_email">Alerts by email, even without SMS balance</string>
+    <string name="sub_location">Needed to send where the phone is</string>
+    <string name="sub_location_bg">Choose Allow all the time</string>
+    <string name="sub_location_on">Location is turned off</string>
+    <string name="sub_notifications">Shows new-SIM warnings</string>
+    <string name="sub_battery">Stops the phone from closing PhoneGuard</string>
+    <string name="sub_admin">Wrong-lock alert, harder to uninstall</string>
+    <string name="sub_screen_lock">Set a PIN, pattern or password</string>
+    <string name="state_on">On</string>
+    <string name="fix_save">Save</string>
+    <string name="fix_set">Set</string>
+    <string name="hero_protected">You are protected</string>
+    <string name="hero_attention">Protection not complete</string>
+    <string name="hero_progress">%1$d of %2$d protections on</string>
+    <string name="quick_actions">Quick actions</string>
+    <string name="extra_safety">Extra safety</string>
+    <string name="tile_setup">Setup</string>
+    <string name="tile_test">Test alert</string>
+    <string name="tile_report">Police report</string>
+    <string name="tile_log">Activity log</string>
+    <string name="extra_google">Google account and Find Hub</string>
+    <string name="extra_google_sub">Blocks the phone after a factory reset</string>
+    <string name="extra_autostart">Allow auto-start</string>
+    <string name="extra_autostart_sub">Needed on Xiaomi, Oppo, Realme, Vivo, Tecno, Infinix</string>
+    <string name="extra_restricted">Permission blocked?</string>
+    <string name="extra_restricted_sub">App info, then the 3 dots, then Allow restricted settings</string>
+    <string name="lost_title">Lost mode is on</string>
+    <string name="lock_title">PhoneGuard is locked</string>
+    <string name="lock_enter_pin">Enter your PhoneGuard PIN</string>
+    <string name="lock_wrong_pin">Wrong PIN. Try again.</string>
+    <string name="lock_wait">Too many tries. Wait %1$d seconds.</string>
+    <string name="lock_now">Lock PhoneGuard</string>
+    <string name="back">Back</string>
+    <string name="delete">Delete</string>
+    <string name="card_security">Security</string>
+    <string name="card_you">You</string>
+    <string name="btn_pick_gmail">Choose a Gmail from this phone</string>
+    <string name="label_mail_to">Emails that get alerts (up to 3)</string>
+    <string name="toast_max_emails">Up to 3 email addresses</string>
+    <string name="toast_need_email">Add an email address first</string>
 </resources>

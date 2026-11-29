@@ -6,38 +6,25 @@
     <string name="log_title">কার্যক্রমের লগ</string>
 
     <!-- Main screen -->
-    <string name="main_title">ফোনের সুরক্ষা</string>
-    <string name="main_intro">কেউ এই ফোনে নতুন সিম ঢোকালে ফোন রক্ষা চুপচাপ আপনার বিশ্বস্ত মানুষদের লোকেশনসহ এসএমএস পাঠায়। এসএমএসটি নতুন সিম থেকেই যায়, তাই চোর কোন নম্বর ব্যবহার করছে তা আপনি জেনে যাবেন। নিচের সবগুলো ঘর সবুজ করুন।</string>
     <string name="status_heading">সুরক্ষার চেকলিস্ট</string>
-    <string name="tools_heading">টুলস</string>
     <string name="version_label">ভার্সন %1$s</string>
 
-    <string name="st_setup">বিশ্বস্ত নম্বর ও পিন সেট করা আছে</string>
-    <string name="st_sms">এসএমএস অনুমতি (সতর্কবার্তা পাঠাতে)</string>
-    <string name="st_phone">ফোন অনুমতি (সিম বদলানো বুঝতে)</string>
-    <string name="st_sim_saved">আপনার নিজের সিম সেভ করা আছে</string>
-    <string name="st_location">লোকেশন অনুমতি</string>
-    <string name="st_location_bg">লোকেশন সবসময়ের জন্য অনুমোদিত</string>
-    <string name="st_location_on">লোকেশন (জিপিএস) চালু আছে</string>
-    <string name="st_notifications">নোটিফিকেশন অনুমোদিত</string>
-    <string name="st_battery">ব্যাটারি সেভার অ্যাপটি বন্ধ করবে না</string>
-    <string name="st_admin">ডিভাইস অ্যাডমিন চালু (ভুল স্ক্রিন লক সতর্কতা, আনইনস্টল করা কঠিন)</string>
-    <string name="st_screen_lock">স্ক্রিন লক (পিন, প্যাটার্ন বা পাসওয়ার্ড) সেট করা আছে</string>
+    <string name="st_setup">বিশ্বস্ত নম্বর ও পিন</string>
+    <string name="st_sms">এসএমএস সতর্কবার্তা</string>
+    <string name="st_phone">সিম বদল শনাক্ত</string>
+    <string name="st_sim_saved">আপনার সিম সেভ করা আছে</string>
+    <string name="st_location">লোকেশন</string>
+    <string name="st_location_bg">ব্যাকগ্রাউন্ডে লোকেশন</string>
+    <string name="st_location_on">জিপিএস চালু</string>
+    <string name="st_notifications">নোটিফিকেশন</string>
+    <string name="st_battery">ব্যাটারি সেভার থেকে ছাড়</string>
+    <string name="st_admin">ডিভাইস অ্যাডমিন</string>
+    <string name="st_screen_lock">স্ক্রিন লক</string>
 
-    <string name="fix_setup">এখনই সেটআপ করুন</string>
-    <string name="fix_allow">অনুমতি দিন</string>
-    <string name="fix_sim_saved">ফোনে এখন যে সিম আছে তা সেভ করুন</string>
-    <string name="fix_location_bg">সবসময়ের জন্য অনুমতি দিন</string>
+    <string name="fix_setup">সেট করুন</string>
+    <string name="fix_allow">অনুমতি</string>
     <string name="fix_turn_on">চালু করুন</string>
-    <string name="fix_battery">অপটিমাইজ করবেন না</string>
-    <string name="fix_admin">ডিভাইস অ্যাডমিন চালু করুন</string>
-    <string name="fix_screen_lock">স্ক্রিন লক সেট করুন</string>
 
-    <string name="info_google">এই ফোনে একটি গুগল অ্যাকাউন্ট যোগ করা আছে এবং Find Hub (Find My Device) চালু আছে কিনা নিশ্চিত করুন। তাহলে ফ্যাক্টরি রিসেটের পর গুগল আপনার অ্যাকাউন্ট চাইবে, ফলে চোর ফোনটি ব্যবহার করতে পারবে না।</string>
-    <string name="btn_accounts">অ্যাকাউন্ট খুলুন</string>
-    <string name="info_autostart">শাওমি, রেডমি, অপো, রিয়েলমি, ভিভো, টেকনো, ইনফিনিক্স ইত্যাদি ফোনে ফোন রক্ষার জন্য অটো-স্টার্টও চালু করুন, নইলে ফোন এটিকে ব্যাকগ্রাউন্ডে বন্ধ করে দিতে পারে।</string>
-    <string name="btn_autostart">অটো-স্টার্ট সেটিংস খুলুন</string>
-    <string name="info_restricted">অ্যান্ড্রয়েড যদি বলে অনুমতিটি সীমাবদ্ধ (restricted): অ্যাপ ইনফো খুলুন, উপরে ডানে তিন ফোঁটায় চাপুন, Allow restricted settings বেছে নিন, তারপর আবার অনুমতি দিন।</string>
     <string name="btn_app_info">অ্যাপ ইনফো খুলুন</string>
 
     <string name="banner_new_sim">এই ফোনে একটি নতুন সিম (%1$s) পাওয়া গেছে এবং আপনার বিশ্বস্ত মানুষদের জানানো হয়েছে। এটি আপনার নিজের সিম হলে পিন দিয়ে নিশ্চিত করুন।</string>
@@ -45,10 +32,6 @@
     <string name="banner_lost">লস্ট মোড চালু। ফোনটি প্রায় প্রতি ঘণ্টায় আপনার বিশ্বস্ত মানুষদের লোকেশন পাঠাচ্ছে।</string>
     <string name="btn_lost_off">লস্ট মোড বন্ধ করুন</string>
 
-    <string name="btn_setup">সেটআপ: নম্বর, পিন, আইএমইআই</string>
-    <string name="btn_test">টেস্ট সতর্কবার্তা পাঠান</string>
-    <string name="btn_report">পুলিশ রিপোর্ট তৈরি করুন</string>
-    <string name="btn_log">কার্যক্রমের লগ</string>
     <string name="btn_update">আপডেট আছে কিনা দেখুন</string>
 
 
@@ -83,7 +66,6 @@
     <string name="update_failed">আপডেট ইনস্টল করা যায়নি। পরে আবার চেষ্টা করুন।</string>
 
     <!-- Setup -->
-    <string name="setup_intro">বিশ্বস্ত মানুষ হলেন পরিবার বা বন্ধু, যারা সতর্কবার্তা এসএমএস পাবেন। তাদের ফোন রক্ষার কথা জানিয়ে রাখুন, যাতে সতর্কবার্তা এলে তারা কী করতে হবে বোঝেন।</string>
     <string name="label_current_pin">বর্তমান পিন (কিছু বদলাতে লাগবে)</string>
     <string name="label_owner">আপনার নাম</string>
     <string name="hint_owner">সতর্কবার্তা এসএমএসে যে নাম থাকবে</string>
@@ -135,20 +117,58 @@
     <string name="admin_disable_warning">এটি বন্ধ করলে চোর সহজেই ফোন রক্ষা মুছে ফেলতে পারবে।</string>
 
     <!-- Email alerts -->
-    <string name="st_email">ইমেইল সতর্কবার্তা সেট করা আছে (এসএমএস ব্যালেন্স ছাড়াই মোবাইল ডেটা বা ওয়াই-ফাই দিয়ে কাজ করে)</string>
-    <string name="fix_email">ইমেইল সেট করুন</string>
+    <string name="st_email">ইমেইল সতর্কবার্তা</string>
     <string name="dialog_test_email">সব তথ্যসহ একটি টেস্ট ইমেইলও পাঠানো হবে।</string>
-    <string name="label_email">ইমেইল সতর্কবার্তা (জিমেইল)</string>
-    <string name="help_email">সতর্কবার্তা মোবাইল ডেটা বা ওয়াই-ফাই দিয়ে ইমেইলেও যায়, তাই সিমে এসএমএস ব্যালেন্স না থাকলেও পৌঁছায়। ইমেইলে থাকে নতুন সিম, সিমে নম্বর সেভ থাকলে সেই নম্বর, লোকেশন, ইন্টারনেট আইপি ঠিকানা ও আইএমইআই।\n\nএর জন্য সাধারণ পাসওয়ার্ড নয়, গুগলের অ্যাপ পাসওয়ার্ড লাগবে: গুগল অ্যাকাউন্টে 2-Step Verification চালু করুন, App passwords খুলুন, PhoneGuard নামে একটি তৈরি করুন এবং ১৬টি অক্ষর নিচে লিখুন। ভালো হয় শুধু PhoneGuard এর জন্য আলাদা একটি জিমেইল ব্যবহার করলে।</string>
-    <string name="btn_app_passwords">গুগল অ্যাপ পাসওয়ার্ড খুলুন</string>
-    <string name="hint_mail_user">যে জিমেইল থেকে সতর্কবার্তা যাবে</string>
-    <string name="hint_mail_pass">অ্যাপ পাসওয়ার্ড (১৬ অক্ষর)</string>
-    <string name="hint_mail_to">যাদের কাছে যাবে (ইমেইল, কমা দিয়ে আলাদা; খালি = একই জিমেইল)</string>
+    <string name="label_email">ইমেইল সতর্কবার্তা</string>
+    <string name="help_email">সিমে এসএমএস ব্যালেন্স না থাকলেও মোবাইল ডেটা বা ওয়াই-ফাই দিয়ে ইমেইলে সতর্কবার্তা আসে। এমন ইমেইল দিন যা অন্য ফোন বা কম্পিউটারে খুলতে পারেন। কোনো পাসওয়ার্ড লাগবে না।</string>
+    <string name="hint_mail_to">name@gmail.com</string>
     <string name="btn_test_email">এখনই টেস্ট ইমেইল পাঠান</string>
-    <string name="toast_bad_mail_user">পুরো জিমেইল ঠিকানা লিখুন, যেমন name@gmail.com</string>
-    <string name="toast_bad_mail_pass">অ্যাপ পাসওয়ার্ড ১৬ অক্ষরের হতে হবে (স্পেস থাকলে সমস্যা নেই)</string>
     <string name="toast_bad_mail_to">এটি ইমেইল ঠিকানা মনে হচ্ছে না: %1$s</string>
     <string name="toast_sending_email">টেস্ট ইমেইল পাঠানো হচ্ছে</string>
     <string name="dialog_email_ok">টেস্ট ইমেইল পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম ফোল্ডার) দেখুন।</string>
     <string name="dialog_email_failed">টেস্ট ইমেইল পাঠানো যায়নি: %1$s</string>
+    <string name="sub_setup">কারা সতর্কবার্তা পাবেন, আর আপনার গোপন পিন</string>
+    <string name="sub_sms">এসএমএস সতর্কবার্তা পাঠানোর অনুমতি দিন</string>
+    <string name="sub_phone">নতুন সিম ঢোকালে ফোন রক্ষা বুঝতে পারে</string>
+    <string name="sub_sim_saved">ফোনে এখন যে সিম আছে তা সেভ করুন</string>
+    <string name="sub_email">এসএমএস ব্যালেন্স ছাড়াই ইমেইলে সতর্কবার্তা</string>
+    <string name="sub_location">ফোন কোথায় আছে তা পাঠাতে লাগে</string>
+    <string name="sub_location_bg">Allow all the time বেছে নিন</string>
+    <string name="sub_location_on">লোকেশন বন্ধ আছে</string>
+    <string name="sub_notifications">নতুন সিমের সতর্কতা দেখায়</string>
+    <string name="sub_battery">ফোন যেন ফোন রক্ষা বন্ধ না করে</string>
+    <string name="sub_admin">ভুল লক সতর্কতা, আনইনস্টল করা কঠিন</string>
+    <string name="sub_screen_lock">পিন, প্যাটার্ন বা পাসওয়ার্ড সেট করুন</string>
+    <string name="state_on">চালু</string>
+    <string name="fix_save">সেভ</string>
+    <string name="fix_set">সেট</string>
+    <string name="hero_protected">আপনি সুরক্ষিত</string>
+    <string name="hero_attention">সুরক্ষা এখনো সম্পূর্ণ নয়</string>
+    <string name="hero_progress">%2$d টির মধ্যে %1$d টি সুরক্ষা চালু</string>
+    <string name="quick_actions">দ্রুত কাজ</string>
+    <string name="extra_safety">বাড়তি নিরাপত্তা</string>
+    <string name="tile_setup">সেটআপ</string>
+    <string name="tile_test">টেস্ট সতর্কবার্তা</string>
+    <string name="tile_report">পুলিশ রিপোর্ট</string>
+    <string name="tile_log">কার্যক্রমের লগ</string>
+    <string name="extra_google">গুগল অ্যাকাউন্ট ও Find Hub</string>
+    <string name="extra_google_sub">ফ্যাক্টরি রিসেটের পর ফোন আটকে দেয়</string>
+    <string name="extra_autostart">অটো-স্টার্ট চালু করুন</string>
+    <string name="extra_autostart_sub">শাওমি, অপো, রিয়েলমি, ভিভো, টেকনো, ইনফিনিক্সে লাগে</string>
+    <string name="extra_restricted">অনুমতি আটকে আছে?</string>
+    <string name="extra_restricted_sub">অ্যাপ ইনফো, তারপর তিন ফোঁটা, তারপর Allow restricted settings</string>
+    <string name="lost_title">লস্ট মোড চালু</string>
+    <string name="lock_title">ফোন রক্ষা লক করা</string>
+    <string name="lock_enter_pin">আপনার ফোন রক্ষা পিন দিন</string>
+    <string name="lock_wrong_pin">ভুল পিন। আবার চেষ্টা করুন।</string>
+    <string name="lock_wait">অনেকবার ভুল হয়েছে। %1$d সেকেন্ড অপেক্ষা করুন।</string>
+    <string name="lock_now">ফোন রক্ষা লক করুন</string>
+    <string name="back">পেছনে</string>
+    <string name="delete">মুছুন</string>
+    <string name="card_security">নিরাপত্তা</string>
+    <string name="card_you">আপনি</string>
+    <string name="btn_pick_gmail">এই ফোনের জিমেইল বেছে নিন</string>
+    <string name="label_mail_to">যেসব ইমেইলে সতর্কবার্তা যাবে (৩টি পর্যন্ত)</string>
+    <string name="toast_max_emails">সর্বোচ্চ ৩টি ইমেইল ঠিকানা</string>
+    <string name="toast_need_email">আগে একটি ইমেইল ঠিকানা দিন</string>
 </resources>

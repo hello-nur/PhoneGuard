@@ -8,12 +8,19 @@ import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -27,57 +34,199 @@ public class MainActivity extends Activity {
     private static final int REQ_BG_LOCATION = 13;
     private static final int REQ_NOTIFICATIONS = 14;
 
-    private LinearLayout status;
+    private LinearLayout page;
     private boolean updateChecked = false;
     private AlertDialog progressDialog;
+
+    /** One item of the protection checklist. */
+    private static final class Check {
+        final boolean ok;
+        final int icon;
+        final int title;
+        final int subtitle;
+        final int fix;
+        final Runnable action;
+
+        Check(boolean ok, int icon, int title, int subtitle, int fix, Runnable action) {
+            this.ok = ok;
+            this.icon = icon;
+            this.title = title;
+            this.subtitle = subtitle;
+            this.fix = fix;
+            this.action = action;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        LinearLayout page = Ui.page(this);
-        page.addView(Ui.heading(this, getString(R.string.main_title)));
-        page.addView(Ui.body(this, getString(R.string.main_intro)));
-
-        status = new LinearLayout(this);
-        status.setOrientation(LinearLayout.VERTICAL);
-        page.addView(status);
-
-        page.addView(Ui.heading(this, getString(R.string.tools_heading)));
-        page.addView(Ui.button(this, getString(R.string.btn_setup),
-                v -> startActivity(new Intent(this, SetupActivity.class))));
-        page.addView(Ui.button(this, getString(R.string.btn_test), v -> confirmTest()));
-        page.addView(Ui.button(this, getString(R.string.btn_report),
-                v -> startActivity(new Intent(this, ReportActivity.class))));
-        page.addView(Ui.button(this, getString(R.string.btn_log),
-                v -> startActivity(new Intent(this, LogActivity.class))));
-        page.addView(Ui.button(this, getString(R.string.btn_update), v -> checkUpdate(true)));
-        page.addView(Ui.body(this, getString(R.string.version_label, BuildConfig.VERSION_NAME)));
-
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(Ui.BG);
+        scroll.setFitsSystemWindows(true);
+        page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(page, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        setContentView(scroll);
         Notifs.ensureChannels(this);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        AppLock.guard(this);
         Scheduler.ensurePeriodic(this);
         Watch.trustSimsIfMissing(this);
         refresh();
         if (!updateChecked) {
             updateChecked = true;
+            RemoteConfig.refreshAsync(this);
             checkUpdate(false);
         }
     }
 
-    // ---------------- Status list ----------------
+    // ---------------- Page ----------------
 
     private void refresh() {
-        status.removeAllViews();
+        page.removeAllViews();
+        List<Check> checks = checks();
+        int done = 0;
+        for (Check c : checks) {
+            if (c.ok) {
+                done++;
+            }
+        }
+        page.addView(hero(done, checks.size()));
 
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        int p = Ui.dp(this, 16);
+        body.setPadding(p, Ui.dp(this, 8), p, Ui.dp(this, 32));
+        page.addView(body, Ui.matchWrap());
+
+        addBanners(body);
+
+        body.addView(Ui.section(this, getString(R.string.quick_actions)));
+        body.addView(tiles());
+
+        body.addView(Ui.section(this, getString(R.string.status_heading)));
+        LinearLayout list = Ui.card(this);
+        list.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
+        boolean first = true;
+        // Items that need attention first.
+        for (int pass = 0; pass < 2; pass++) {
+            for (Check c : checks) {
+                if ((pass == 0) == c.ok) {
+                    continue;
+                }
+                if (!first) {
+                    list.addView(Ui.divider(this));
+                }
+                first = false;
+                if (c.ok) {
+                    list.addView(Ui.row(this, c.icon, Ui.OK, Ui.OK_BG, getString(c.title),
+                            getString(R.string.state_on), null, null));
+                } else {
+                    list.addView(Ui.row(this, c.icon, Ui.WARN, Ui.WARN_BG, getString(c.title),
+                            getString(c.subtitle), getString(c.fix), v -> c.action.run()));
+                }
+            }
+        }
+        body.addView(list);
+
+        body.addView(Ui.section(this, getString(R.string.extra_safety)));
+        LinearLayout extra = Ui.card(this);
+        extra.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
+        extra.addView(Ui.row(this, R.drawable.ic_account, Ui.INFO, Ui.INFO_BG,
+                getString(R.string.extra_google), getString(R.string.extra_google_sub), null,
+                v -> Ui.open(this, new Intent(Settings.ACTION_SYNC_SETTINGS))));
+        extra.addView(Ui.divider(this));
+        extra.addView(Ui.row(this, R.drawable.ic_refresh, Ui.INFO, Ui.INFO_BG,
+                getString(R.string.extra_autostart), getString(R.string.extra_autostart_sub), null,
+                v -> openAutostart()));
+        extra.addView(Ui.divider(this));
+        extra.addView(Ui.row(this, R.drawable.ic_info, Ui.INFO, Ui.INFO_BG,
+                getString(R.string.extra_restricted), getString(R.string.extra_restricted_sub), null,
+                v -> openAppInfo()));
+        body.addView(extra);
+
+        TextView version = Ui.text(this, getString(R.string.version_label, BuildConfig.VERSION_NAME),
+                13, Ui.SUBTEXT, false);
+        version.setGravity(Gravity.CENTER);
+        version.setPadding(0, Ui.dp(this, 20), 0, 0);
+        body.addView(version, Ui.matchWrap());
+        body.addView(Ui.secondaryButton(this, getString(R.string.btn_update), v -> checkUpdate(true)));
+    }
+
+    private View hero(int done, int total) {
+        LinearLayout hero = new LinearLayout(this);
+        hero.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Ui.BRAND_DARK, Ui.BRAND, Ui.BRAND_LIGHT});
+        float r = Ui.dp(this, 28);
+        bg.setCornerRadii(new float[]{0, 0, 0, 0, r, r, r, r});
+        hero.setBackground(bg);
+        int p = Ui.dp(this, 20);
+        hero.setPadding(p, Ui.dp(this, 14), p, Ui.dp(this, 26));
+
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = Ui.text(this, getString(R.string.app_name), 20, 0xFFFFFFFF, true);
+        top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (Prefs.isSetupDone(this)) {
+            ImageView lock = Ui.icon(this, R.drawable.ic_lock, 0xFFFFFFFF, 22);
+            FrameLayout lockBox = new FrameLayout(this);
+            lockBox.setBackground(Ui.ripple(Ui.rounded(this, 0x26FFFFFF, 20), 0x44FFFFFF));
+            lockBox.addView(lock, new FrameLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20), Gravity.CENTER));
+            lockBox.setContentDescription(getString(R.string.lock_now));
+            lockBox.setOnClickListener(v -> {
+                AppLock.lockNow();
+                AppLock.guard(this);
+            });
+            top.addView(lockBox, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
+        }
+        hero.addView(top, Ui.matchWrap());
+
+        boolean all = done == total;
+        LinearLayout center = new LinearLayout(this);
+        center.setOrientation(LinearLayout.VERTICAL);
+        center.setGravity(Gravity.CENTER_HORIZONTAL);
+        center.setPadding(0, Ui.dp(this, 18), 0, 0);
+        center.addView(Ui.iconCircle(this, all ? R.drawable.ic_shield : R.drawable.ic_warning,
+                0xFFFFFFFF, 0x33FFFFFF, 88));
+        TextView status = Ui.text(this, getString(all ? R.string.hero_protected : R.string.hero_attention),
+                24, 0xFFFFFFFF, true);
+        status.setGravity(Gravity.CENTER);
+        status.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 4));
+        center.addView(status, Ui.matchWrap());
+        TextView sub = Ui.text(this, getString(R.string.hero_progress, done, total), 14, 0xDDFFFFFF, false);
+        sub.setGravity(Gravity.CENTER);
+        center.addView(sub, Ui.matchWrap());
+
+        // Progress bar
+        LinearLayout track = new LinearLayout(this);
+        track.setBackground(Ui.rounded(this, 0x33FFFFFF, 6));
+        View fill = new View(this);
+        fill.setBackground(Ui.rounded(this, 0xFFFFFFFF, 6));
+        track.addView(fill, new LinearLayout.LayoutParams(0, Ui.dp(this, 8), Math.max(done, 0.001f)));
+        View rest = new View(this);
+        track.addView(rest, new LinearLayout.LayoutParams(0, Ui.dp(this, 8), Math.max(total - done, 0.001f)));
+        LinearLayout.LayoutParams tp = Ui.matchWrap();
+        tp.topMargin = Ui.dp(this, 14);
+        tp.leftMargin = Ui.dp(this, 24);
+        tp.rightMargin = Ui.dp(this, 24);
+        center.addView(track, tp);
+        hero.addView(center, Ui.matchWrap());
+        return hero;
+    }
+
+    private void addBanners(LinearLayout body) {
         String newSim = Prefs.pendingNewSim(this);
         if (newSim != null) {
-            LinearLayout box = Ui.card(this, Ui.RED_BG);
-            box.addView(Ui.body(this, getString(R.string.banner_new_sim, newSim)));
-            box.addView(Ui.button(this, getString(R.string.btn_trust_sim), v ->
+            LinearLayout box = Ui.notice(this, R.drawable.ic_sim, Ui.DANGER, Ui.DANGER_BG,
+                    getString(R.string.notif_new_sim_title), getString(R.string.banner_new_sim, newSim));
+            box.addView(Ui.dangerButton(this, getString(R.string.btn_trust_sim), v ->
                     Ui.askPin(this, getString(R.string.btn_trust_sim), ok -> {
                         if (ok) {
                             Watch.trustCurrentSims(this);
@@ -87,11 +236,11 @@ public class MainActivity extends Activity {
                         }
                         refresh();
                     })));
-            status.addView(box);
+            body.addView(box);
         } else if (Prefs.isLost(this)) {
-            LinearLayout box = Ui.card(this, Ui.RED_BG);
-            box.addView(Ui.body(this, getString(R.string.banner_lost)));
-            box.addView(Ui.button(this, getString(R.string.btn_lost_off), v ->
+            LinearLayout box = Ui.notice(this, R.drawable.ic_place, Ui.DANGER, Ui.DANGER_BG,
+                    getString(R.string.lost_title), getString(R.string.banner_lost));
+            box.addView(Ui.dangerButton(this, getString(R.string.btn_lost_off), v ->
                     Ui.askPin(this, getString(R.string.btn_lost_off), ok -> {
                         if (ok) {
                             Prefs.setLost(this, false, null, System.currentTimeMillis());
@@ -100,78 +249,94 @@ public class MainActivity extends Activity {
                         }
                         refresh();
                     })));
-            status.addView(box);
+            body.addView(box);
         }
-
-        status.addView(Ui.heading(this, getString(R.string.status_heading)));
-
-        boolean setup = Prefs.isSetupDone(this);
-        row(setup, R.string.st_setup, R.string.fix_setup,
-                () -> startActivity(new Intent(this, SetupActivity.class)));
-
-        row(SmsHelper.hasPermissions(this), R.string.st_sms, R.string.fix_allow,
-                () -> ask(REQ_SMS, Manifest.permission.SEND_SMS));
-
-        row(hasPhonePermissions(), R.string.st_phone, R.string.fix_allow, this::askPhone);
-
-        row(Prefs.mailConfigured(this), R.string.st_email, R.string.fix_email,
-                () -> startActivity(new Intent(this, SetupActivity.class)));
-
-        if (setup && Watch.hasPhonePermission(this)) {
-            row(!Prefs.knownSims(this).isEmpty(), R.string.st_sim_saved, R.string.fix_sim_saved, () -> {
-                if (Watch.trustCurrentSims(this) == 0) {
-                    Ui.toast(this, getString(R.string.toast_no_sim));
-                }
-                refresh();
-            });
-        }
-
-        row(LocationHelper.hasFine(this), R.string.st_location, R.string.fix_allow,
-                () -> ask(REQ_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION,
-                        Manifest.permission.ACCESS_COARSE_LOCATION));
-
-        if (Build.VERSION.SDK_INT >= 29) {
-            row(LocationHelper.hasBackground(this), R.string.st_location_bg, R.string.fix_location_bg,
-                    this::askBackgroundLocation);
-        }
-
-        row(LocationHelper.isEnabled(this), R.string.st_location_on, R.string.fix_turn_on,
-                () -> Ui.open(this, new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
-
-        if (Build.VERSION.SDK_INT >= 33) {
-            row(checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED,
-                    R.string.st_notifications, R.string.fix_allow,
-                    () -> ask(REQ_NOTIFICATIONS, Manifest.permission.POST_NOTIFICATIONS));
-        }
-
-        row(isBatteryFree(), R.string.st_battery, R.string.fix_battery, this::askBattery);
-
-        row(AdminHelper.isActive(this), R.string.st_admin, R.string.fix_admin, this::askAdmin);
-
-        row(isScreenLockSet(), R.string.st_screen_lock, R.string.fix_screen_lock,
-                () -> Ui.open(this, new Intent(Settings.ACTION_SECURITY_SETTINGS)));
-
-        // Things the app cannot check by itself.
-        LinearLayout info = Ui.card(this, Ui.BLUE_BG);
-        info.addView(Ui.body(this, getString(R.string.info_google)));
-        info.addView(Ui.button(this, getString(R.string.btn_accounts),
-                v -> Ui.open(this, new Intent(Settings.ACTION_SYNC_SETTINGS))));
-        info.addView(Ui.body(this, getString(R.string.info_autostart)));
-        info.addView(Ui.button(this, getString(R.string.btn_autostart), v -> openAutostart()));
-        info.addView(Ui.body(this, getString(R.string.info_restricted)));
-        info.addView(Ui.button(this, getString(R.string.btn_app_info), v -> openAppInfo()));
-        status.addView(info);
     }
 
-    private void row(boolean ok, int labelRes, int fixRes, Runnable fix) {
-        LinearLayout box = Ui.card(this, ok ? Ui.GREEN_BG : Ui.ORANGE_BG);
-        String mark = ok ? "✅ " : "⚠️ ";
-        TextView t = Ui.body(this, mark + getString(labelRes));
-        box.addView(t);
-        if (!ok && fix != null) {
-            box.addView(Ui.button(this, getString(fixRes), v -> fix.run()));
+    private View tiles() {
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout r1 = new LinearLayout(this);
+        r1.addView(tile(R.drawable.ic_person, R.string.tile_setup,
+                v -> startActivity(new Intent(this, SetupActivity.class))));
+        r1.addView(tile(R.drawable.ic_send, R.string.tile_test, v -> confirmTest()));
+        LinearLayout r2 = new LinearLayout(this);
+        r2.addView(tile(R.drawable.ic_report, R.string.tile_report,
+                v -> startActivity(new Intent(this, ReportActivity.class))));
+        r2.addView(tile(R.drawable.ic_history, R.string.tile_log,
+                v -> startActivity(new Intent(this, LogActivity.class))));
+        grid.addView(r1, Ui.matchWrap());
+        grid.addView(r2, Ui.matchWrap());
+        return grid;
+    }
+
+    private View tile(int icon, int label, View.OnClickListener l) {
+        LinearLayout t = new LinearLayout(this);
+        t.setOrientation(LinearLayout.VERTICAL);
+        t.setBackground(Ui.ripple(Ui.rounded(this, Ui.CARD, 18), 0x1A0B6E4F));
+        t.setElevation(Ui.dp(this, 1.5f));
+        int p = Ui.dp(this, 14);
+        t.setPadding(p, p, p, p);
+        t.addView(Ui.iconCircle(this, icon, Ui.BRAND, Ui.OK_BG, 42));
+        TextView tv = Ui.text(this, getString(label), 14, Ui.TEXT, true);
+        tv.setPadding(0, Ui.dp(this, 10), 0, 0);
+        t.addView(tv);
+        t.setClickable(true);
+        t.setOnClickListener(l);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        int m = Ui.dp(this, 4);
+        lp.setMargins(m, m, m, m);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    private List<Check> checks() {
+        List<Check> list = new ArrayList<>();
+        boolean setup = Prefs.isSetupDone(this);
+        list.add(new Check(setup, R.drawable.ic_person, R.string.st_setup, R.string.sub_setup,
+                R.string.fix_setup, () -> startActivity(new Intent(this, SetupActivity.class))));
+        list.add(new Check(SmsHelper.hasPermissions(this), R.drawable.ic_sms, R.string.st_sms,
+                R.string.sub_sms, R.string.fix_allow,
+                () -> ask(REQ_SMS, Manifest.permission.SEND_SMS)));
+        list.add(new Check(hasPhonePermissions(), R.drawable.ic_phone, R.string.st_phone,
+                R.string.sub_phone, R.string.fix_allow, this::askPhone));
+        if (setup && Watch.hasPhonePermission(this)) {
+            list.add(new Check(!Prefs.knownSims(this).isEmpty(), R.drawable.ic_sim, R.string.st_sim_saved,
+                    R.string.sub_sim_saved, R.string.fix_save, () -> {
+                        if (Watch.trustCurrentSims(this) == 0) {
+                            Ui.toast(this, getString(R.string.toast_no_sim));
+                        }
+                        refresh();
+                    }));
         }
-        status.addView(box);
+        list.add(new Check(Prefs.mailConfigured(this), R.drawable.ic_email, R.string.st_email,
+                R.string.sub_email, R.string.fix_setup,
+                () -> startActivity(new Intent(this, SetupActivity.class))));
+        list.add(new Check(LocationHelper.hasFine(this), R.drawable.ic_place, R.string.st_location,
+                R.string.sub_location, R.string.fix_allow,
+                () -> ask(REQ_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION)));
+        if (Build.VERSION.SDK_INT >= 29) {
+            list.add(new Check(LocationHelper.hasBackground(this), R.drawable.ic_place, R.string.st_location_bg,
+                    R.string.sub_location_bg, R.string.fix_allow, this::askBackgroundLocation));
+        }
+        list.add(new Check(LocationHelper.isEnabled(this), R.drawable.ic_place, R.string.st_location_on,
+                R.string.sub_location_on, R.string.fix_turn_on,
+                () -> Ui.open(this, new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))));
+        if (Build.VERSION.SDK_INT >= 33) {
+            list.add(new Check(checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    == PackageManager.PERMISSION_GRANTED, R.drawable.ic_notifications,
+                    R.string.st_notifications, R.string.sub_notifications, R.string.fix_allow,
+                    () -> ask(REQ_NOTIFICATIONS, Manifest.permission.POST_NOTIFICATIONS)));
+        }
+        list.add(new Check(isBatteryFree(), R.drawable.ic_battery, R.string.st_battery,
+                R.string.sub_battery, R.string.fix_allow, this::askBattery));
+        list.add(new Check(AdminHelper.isActive(this), R.drawable.ic_shield, R.string.st_admin,
+                R.string.sub_admin, R.string.fix_turn_on, this::askAdmin));
+        list.add(new Check(isScreenLockSet(), R.drawable.ic_lock, R.string.st_screen_lock,
+                R.string.sub_screen_lock, R.string.fix_set,
+                () -> Ui.open(this, new Intent(Settings.ACTION_SECURITY_SETTINGS))));
+        return list;
     }
 
     // ---------------- Permissions ----------------
@@ -323,7 +488,7 @@ public class MainActivity extends Activity {
         }
         int n = Prefs.contacts(this).size();
         new AlertDialog.Builder(this)
-                .setTitle(R.string.btn_test)
+                .setTitle(R.string.tile_test)
                 .setMessage(getString(R.string.dialog_test, n)
                         + (Prefs.mailConfigured(this) ? "\n\n" + getString(R.string.dialog_test_email) : ""))
                 .setPositiveButton(R.string.send, (d, w) -> {
@@ -333,7 +498,6 @@ public class MainActivity extends Activity {
                 .setNegativeButton(R.string.cancel, null)
                 .show();
     }
-
 
     // ---------------- Updates ----------------
 

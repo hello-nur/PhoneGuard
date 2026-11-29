@@ -14,6 +14,7 @@ final class Guard {
     static final String EXTRA_REPLY = "task_reply";
     static final String EXTRA_CARRIER = "task_carrier";
     static final String EXTRA_COUNT = "task_count";
+    static final String EXTRA_APP_PIN = "task_app_pin";
 
     static final String T_SIM_ALERT = "sim_alert";
     static final String T_WRONG_PIN = "wrong_pin";
@@ -103,12 +104,15 @@ final class Guard {
             }
             case T_WRONG_PIN: {
                 int fails = t.getInt(EXTRA_COUNT, 3);
+                boolean appPin = t.getBoolean(EXTRA_APP_PIN, false);
                 Location l = LocationHelper.get(c, waitMs);
-                int n = SmsHelper.sendToContacts(c, -1, Messages.wrongPin(c, fails, l), null);
-                EventLog.add(c, "Wrong screen-lock alert sent to " + n + " contact(s).");
-                email(c, "PhoneGuard ALERT: wrong screen lock on " + ownerName(c) + "'s phone",
-                        "Someone entered a wrong screen lock " + fails + " times in a row.\n"
-                                + "কেউ পরপর " + fails + " বার ভুল স্ক্রিন লক দিয়েছে।\n\n",
+                int n = SmsHelper.sendToContacts(c, -1, Messages.wrongPin(c, fails, appPin, l), null);
+                EventLog.add(c, "Wrong-PIN alert sent to " + n + " contact(s).");
+                String what = appPin ? "PhoneGuard PIN" : "screen lock";
+                email(c, "PhoneGuard ALERT: wrong " + what + " on " + ownerName(c) + "'s phone",
+                        "Someone entered a wrong " + what + " " + fails + " times.\n"
+                                + (appPin ? "কেউ পরপর " + fails + " বার ভুল PhoneGuard পিন দিয়েছে।\n\n"
+                                : "কেউ পরপর " + fails + " বার ভুল স্ক্রিন লক দিয়েছে।\n\n"),
                         -1, l);
                 return;
             }
