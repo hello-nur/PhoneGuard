@@ -1,6 +1,9 @@
 package com.phoneguard.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
@@ -17,6 +20,9 @@ public class SetupActivity extends Activity {
     private EditText pin2;
     private EditText imei1;
     private EditText imei2;
+    private EditText mailUser;
+    private EditText mailPass;
+    private EditText mailTo;
     private boolean wasSetUp;
 
     @Override
@@ -69,6 +75,23 @@ public class SetupActivity extends Activity {
         imei2.setText(Prefs.imei2(this));
         page.addView(imei2);
 
+        page.addView(Ui.label(this, getString(R.string.label_email)));
+        page.addView(Ui.body(this, getString(R.string.help_email)));
+        page.addView(Ui.button(this, getString(R.string.btn_app_passwords), v -> Ui.open(this,
+                new Intent(Intent.ACTION_VIEW, Uri.parse("https://myaccount.google.com/apppasswords")))));
+        int emailType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
+        mailUser = Ui.field(this, getString(R.string.hint_mail_user), emailType);
+        mailUser.setText(Prefs.mailUser(this));
+        page.addView(mailUser);
+        mailPass = Ui.field(this, getString(R.string.hint_mail_pass),
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        mailPass.setText(Prefs.mailPass(this));
+        page.addView(mailPass);
+        mailTo = Ui.field(this, getString(R.string.hint_mail_to), emailType);
+        mailTo.setText(Prefs.mailToRaw(this));
+        page.addView(mailTo);
+        page.addView(Ui.button(this, getString(R.string.btn_test_email), v -> testEmail()));
+
         page.addView(Ui.button(this, getString(R.string.btn_save), v -> save()));
     }
 
@@ -120,7 +143,13 @@ public class SetupActivity extends Activity {
             return;
         }
 
+        String[] mail = readMail(true);
+        if (mail == null) {
+            return;
+        }
+
         Prefs.saveSetup(this, owner.getText().toString().trim(), list, newPin, i1, i2);
+        Prefs.saveMail(this, mail[0], mail[1], mail[2]);
         EventLog.add(this, wasSetUp ? "Setup changed." : "Setup finished.");
         // SIMs are saved as the owner's own only the first time (or if none were saved yet),
         // so a thief who opens this screen cannot mark his SIM as trusted.
@@ -131,6 +160,68 @@ public class SetupActivity extends Activity {
         }
         Ui.toast(this, getString(R.string.toast_saved));
         finish();
+    }
+
+    /**
+     * Reads the email fields. Returns {user, appPassword, to} (all empty = email off), or null after
+     * showing what is wrong. With allowEmpty false, empty fields count as wrong.
+     */
+    private String[] readMail(boolean allowEmpty) {
+        String user = mailUser.getText().toString().trim();
+        String pass = mailPass.getText().toString().replace(" ", "").trim();
+        String to = mailTo.getText().toString().trim();
+        if (user.isEmpty() && pass.isEmpty() && to.isEmpty()) {
+            if (allowEmpty) {
+                return new String[]{"", "", ""};
+            }
+            Ui.toast(this, getString(R.string.toast_bad_mail_user));
+            return null;
+        }
+        if (!Mailer.looksLikeEmail(user)) {
+            Ui.toast(this, getString(R.string.toast_bad_mail_user));
+            return null;
+        }
+        if (!pass.matches("[A-Za-z]{16}")) {
+            Ui.toast(this, getString(R.string.toast_bad_mail_pass));
+            return null;
+        }
+        for (String a : Mailer.splitAddresses(to)) {
+            if (!Mailer.looksLikeEmail(a)) {
+                Ui.toast(this, getString(R.string.toast_bad_mail_to, a));
+                return null;
+            }
+        }
+        return new String[]{user, pass, to};
+    }
+
+    private void testEmail() {
+        String[] mail = readMail(false);
+        if (mail == null) {
+            return;
+        }
+        java.util.List<String> to = Mailer.splitAddresses(mail[2]);
+        if (to.isEmpty()) {
+            to.add(mail[0]);
+        }
+        Ui.toast(this, getString(R.string.toast_sending_email));
+        final java.util.List<String> recipients = to;
+        new Thread(() -> {
+            String err = Mailer.send(mail[0], mail[1], recipients, "PhoneGuard test email",
+                    "Email alerts work. If this phone is stolen, alerts with the new SIM, location"
+                            + " and IP address will come to this inbox.\n"
+                            + "ইমেইল সতর্কবার্তা কাজ করছে। ফোন চুরি হলে নতুন সিম, লোকেশন ও আইপি"
+                            + " ঠিকানাসহ সতর্কবার্তা এই ইনবক্সে আসবে।\n");
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                new AlertDialog.Builder(this)
+                        .setMessage(err == null ? getString(R.string.dialog_email_ok)
+                                : getString(R.string.dialog_email_failed, err))
+                        .setPositiveButton(R.string.ok, null)
+                        .show();
+            });
+        }, "test-email").start();
     }
 
     /** Keeps digits and a leading +. Returns null if it does not look like a phone number. */

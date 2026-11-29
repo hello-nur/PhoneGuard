@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.SEND_SMS" />
     <!-- See which SIM cards are in the phone -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- The new SIM's own number, when the SIM stores it (for the alert email) -->
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <!-- Location for alerts -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />

@@ -112,8 +112,10 @@ public class MainActivity extends Activity {
         row(SmsHelper.hasPermissions(this), R.string.st_sms, R.string.fix_allow,
                 () -> ask(REQ_SMS, Manifest.permission.SEND_SMS));
 
-        row(Watch.hasPhonePermission(this), R.string.st_phone, R.string.fix_allow,
-                () -> ask(REQ_PHONE, Manifest.permission.READ_PHONE_STATE));
+        row(hasPhonePermissions(), R.string.st_phone, R.string.fix_allow, this::askPhone);
+
+        row(Prefs.mailConfigured(this), R.string.st_email, R.string.fix_email,
+                () -> startActivity(new Intent(this, SetupActivity.class)));
 
         if (setup && Watch.hasPhonePermission(this)) {
             row(!Prefs.knownSims(this).isEmpty(), R.string.st_sim_saved, R.string.fix_sim_saved, () -> {
@@ -186,6 +188,23 @@ public class MainActivity extends Activity {
             return;
         }
         requestPermissions(missing.toArray(new String[0]), code);
+    }
+
+    private boolean hasPhonePermissions() {
+        boolean ok = Watch.hasPhonePermission(this);
+        if (Build.VERSION.SDK_INT >= 26) {
+            ok = ok && checkSelfPermission(Manifest.permission.READ_PHONE_NUMBERS)
+                    == PackageManager.PERMISSION_GRANTED;
+        }
+        return ok;
+    }
+
+    private void askPhone() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            ask(REQ_PHONE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_PHONE_NUMBERS);
+        } else {
+            ask(REQ_PHONE, Manifest.permission.READ_PHONE_STATE);
+        }
     }
 
     private void askBackgroundLocation() {
@@ -298,14 +317,15 @@ public class MainActivity extends Activity {
             Ui.toast(this, getString(R.string.toast_setup_first));
             return;
         }
-        if (!SmsHelper.hasPermissions(this)) {
+        if (!SmsHelper.hasPermissions(this) && !Prefs.mailConfigured(this)) {
             Ui.toast(this, getString(R.string.toast_sms_first));
             return;
         }
         int n = Prefs.contacts(this).size();
         new AlertDialog.Builder(this)
                 .setTitle(R.string.btn_test)
-                .setMessage(getString(R.string.dialog_test, n))
+                .setMessage(getString(R.string.dialog_test, n)
+                        + (Prefs.mailConfigured(this) ? "\n\n" + getString(R.string.dialog_test_email) : ""))
                 .setPositiveButton(R.string.send, (d, w) -> {
                     Guard.dispatch(this, Guard.task(Guard.T_TEST, -1, null), null);
                     Ui.toast(this, getString(R.string.toast_test_sending));

@@ -133,4 +133,22 @@
     <string name="notif_new_sim_text">%1$s. Tap if this is your SIM.</string>
     <string name="admin_explanation">Lets PhoneGuard alert your contacts after wrong screen-lock attempts, and makes it harder to uninstall the app.</string>
     <string name="admin_disable_warning">Turning this off makes it easy for a thief to remove PhoneGuard.</string>
+
+    <!-- Email alerts -->
+    <string name="st_email">Email alerts set up (work without SMS balance, over mobile data or Wi-Fi)</string>
+    <string name="fix_email">Set up email</string>
+    <string name="dialog_test_email">A test email with all the details is also sent.</string>
+    <string name="label_email">Email alerts (Gmail)</string>
+    <string name="help_email">Alerts also go by email over mobile data or Wi-Fi, so they arrive even when the SIM has no SMS balance. The email has the new SIM, its number when the SIM stores it, the location, the internet IP address and the IMEI.\n\nYou need a Google App password, not your normal password: turn on 2-Step Verification in your Google account, open App passwords, create one named PhoneGuard and type the 16 letters below. Best: use a separate Gmail account just for PhoneGuard.</string>
+    <string name="btn_app_passwords">Open Google App passwords</string>
+    <string name="hint_mail_user">Gmail address that sends the alerts</string>
+    <string name="hint_mail_pass">App password (16 letters)</string>
+    <string name="hint_mail_to">Send alerts to (emails, comma separated; empty = same Gmail)</string>
+    <string name="btn_test_email">Send a test email now</string>
+    <string name="toast_bad_mail_user">Type a full Gmail address, like name@gmail.com</string>
+    <string name="toast_bad_mail_pass">The App password must be 16 letters (spaces are fine)</string>
+    <string name="toast_bad_mail_to">This does not look like an email address: %1$s</string>
+    <string name="toast_sending_email">Sending the test email</string>
+    <string name="dialog_email_ok">Test email sent. Check the inbox (and the Spam folder).</string>
+    <string name="dialog_email_failed">The test email could not be sent: %1$s</string>
 </resources>

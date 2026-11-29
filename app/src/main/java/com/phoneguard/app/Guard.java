@@ -92,6 +92,13 @@ final class Guard {
                 Location l = LocationHelper.get(c, waitMs);
                 int n = SmsHelper.sendToContacts(c, sub, Messages.simAlert(c, carrier, l), null);
                 EventLog.add(c, "New-SIM alert sent to " + n + " contact(s). " + Messages.location(l));
+                email(c, "PhoneGuard ALERT: new SIM (" + carrier + ") in " + ownerName(c) + "'s phone",
+                        "A NEW SIM card was put into the phone. It may be stolen.\n"
+                                + "ফোনে নতুন সিম ঢোকানো হয়েছে। ফোনটি চুরি হয়ে থাকতে পারে।\n\n"
+                                + "New SIM: " + carrier + "\n"
+                                + "SMS alert sent to " + n + " trusted contact(s)"
+                                + (n == 0 ? " (failed: maybe no SMS balance)" : "") + ".\n\n",
+                        sub, l);
                 return;
             }
             case T_WRONG_PIN: {
@@ -99,22 +106,47 @@ final class Guard {
                 Location l = LocationHelper.get(c, waitMs);
                 int n = SmsHelper.sendToContacts(c, -1, Messages.wrongPin(c, fails, l), null);
                 EventLog.add(c, "Wrong screen-lock alert sent to " + n + " contact(s).");
+                email(c, "PhoneGuard ALERT: wrong screen lock on " + ownerName(c) + "'s phone",
+                        "Someone entered a wrong screen lock " + fails + " times in a row.\n"
+                                + "কেউ পরপর " + fails + " বার ভুল স্ক্রিন লক দিয়েছে।\n\n",
+                        -1, l);
                 return;
             }
             case T_LOST_TICK: {
                 Location l = LocationHelper.get(c, waitMs);
                 int n = SmsHelper.sendToContacts(c, -1, Messages.lostTick(c, l), Prefs.lostRequester(c));
                 EventLog.add(c, "Lost-mode update sent to " + n + " number(s). " + Messages.location(l));
+                email(c, "PhoneGuard LOST MODE: " + ownerName(c) + "'s phone",
+                        "Hourly Lost-mode update. / লস্ট মোডের ঘণ্টাভিত্তিক আপডেট।\n\n", -1, l);
                 return;
             }
             case T_TEST: {
                 Location l = LocationHelper.get(c, waitMs);
                 int n = SmsHelper.sendToContacts(c, -1, Messages.test(c, l), null);
                 EventLog.add(c, "Test alert sent to " + n + " contact(s). " + Messages.location(l));
+                email(c, "PhoneGuard TEST from " + ownerName(c) + "'s phone",
+                        "This is a test. If the phone is stolen, you get an email like this.\n"
+                                + "এটি একটি পরীক্ষা। ফোন চুরি হলে আপনি এমন একটি ইমেইল পাবেন।\n\n", -1, l);
                 return;
             }
             default:
                 EventLog.add(c, "Unknown task: " + type);
         }
+    }
+
+    private static String ownerName(Context c) {
+        String o = Prefs.owner(c).trim();
+        return o.isEmpty() ? "the owner" : o;
+    }
+
+    /** Email works over mobile data or Wi-Fi, so it also reaches you when the SIM has no SMS balance. */
+    private static void email(Context c, String subject, String intro, int subId, Location l) {
+        if (!Prefs.mailConfigured(c)) {
+            return;
+        }
+        String body = intro + DeviceInfo.details(c, subId, l)
+                + "\n-- \nSent automatically by PhoneGuard. Do not go to the location yourself;"
+                + " give these details to the police with your GD.\n";
+        Mailer.queueAndSend(c, subject, body);
     }
 }

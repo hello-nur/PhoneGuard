@@ -1,9 +1,8 @@
-PhoneGuard 1.0.1
+PhoneGuard 1.1.0
 
-- Fixed: Google Play Protect blocked the install ("App blocked to protect your device").
-  The app no longer reads incoming SMS, so it installs normally.
-- Removed the SMS commands (LOCATE, ALARM, LOCK, LOST, FOUND) for now. They will come back
-  through the website, using the internet instead of SMS.
-- Still included: new-SIM alert from the thief's number with location and IMEI, hourly
-  Lost-mode location, wrong screen-lock alert, protection checklist, police report,
-  activity log, and automatic updates.
+- NEW: email alerts through Gmail. They go over mobile data or Wi-Fi, so they arrive even when
+  the thief's SIM has no SMS balance. Waiting emails are sent as soon as the phone is online.
+- The email has: the new SIM and operator, the SIM's own number (when the SIM stores it),
+  the location with a map link, the public IP address with the exact time (police can ask the
+  operator who used it), Wi-Fi name, battery, phone model and IMEI.
+- Setup has a "Send a test email now" button that tells you at once if the Gmail App password works.

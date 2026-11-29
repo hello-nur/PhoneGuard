@@ -33,6 +33,10 @@ final class Prefs {
     private static final String K_LOST_LAST = "lost_last_sent";
     private static final String K_LOST_TICKS = "lost_ticks";
     private static final String K_WRONG_PIN_LAST = "wrong_pin_last";
+    private static final String K_MAIL_USER = "mail_user";
+    private static final String K_MAIL_PASS = "mail_pass";
+    private static final String K_MAIL_TO = "mail_to";
+    private static final String K_MAIL_PENDING = "mail_pending";
 
     private Prefs() {
     }
@@ -196,6 +200,50 @@ final class Prefs {
                 .putLong(K_LOST_LAST, now)
                 .putInt(K_LOST_TICKS, lostTicks(c) + 1)
                 .commit();
+    }
+
+    // ---- Email alerts ----
+
+    static boolean mailConfigured(Context c) {
+        return !mailUser(c).isEmpty() && !mailPass(c).isEmpty();
+    }
+
+    static String mailUser(Context c) {
+        return sp(c).getString(K_MAIL_USER, "");
+    }
+
+    static String mailPass(Context c) {
+        return sp(c).getString(K_MAIL_PASS, "");
+    }
+
+    /** Who gets the alert emails. If nobody is set, the Gmail account itself. */
+    static List<String> mailTo(Context c) {
+        List<String> to = Mailer.splitAddresses(sp(c).getString(K_MAIL_TO, ""));
+        if (to.isEmpty() && !mailUser(c).isEmpty()) {
+            to.add(mailUser(c));
+        }
+        return to;
+    }
+
+    static String mailToRaw(Context c) {
+        return sp(c).getString(K_MAIL_TO, "");
+    }
+
+    /** Empty user turns email alerts off. */
+    static void saveMail(Context c, String user, String pass, String to) {
+        sp(c).edit()
+                .putString(K_MAIL_USER, user)
+                .putString(K_MAIL_PASS, pass)
+                .putString(K_MAIL_TO, to)
+                .commit();
+    }
+
+    static String pendingMail(Context c) {
+        return sp(c).getString(K_MAIL_PENDING, "[]");
+    }
+
+    static void setPendingMail(Context c, String json) {
+        sp(c).edit().putString(K_MAIL_PENDING, json).commit();
     }
 
     // ---- Rate limits ----
