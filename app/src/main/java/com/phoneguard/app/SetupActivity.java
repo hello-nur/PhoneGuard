@@ -256,8 +256,18 @@ public class SetupActivity extends Activity {
                 Watch.trustCurrentSims(this);
             }
         }
-        Ui.toast(this, getString(R.string.toast_saved));
-        finish();
+        if (newPin != null) {
+            // Make sure the owner knows what this PIN is for.
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.pin_saved_title)
+                    .setMessage(R.string.pin_saved_text)
+                    .setCancelable(false)
+                    .setPositiveButton(R.string.ok, (d, w) -> finish())
+                    .show();
+        } else {
+            Ui.toast(this, getString(R.string.toast_saved));
+            finish();
+        }
     }
 
     /** Keeps digits and a leading +. Returns null if it does not look like a phone number. */

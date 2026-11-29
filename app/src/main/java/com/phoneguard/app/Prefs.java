@@ -40,6 +40,10 @@ final class Prefs {
     private static final String K_PIN_LEN = "pin_len";
     private static final String K_APP_FAILS = "app_pin_fails";
     private static final String K_APP_WAIT = "app_pin_wait";
+    private static final String K_RESET_HASH = "reset_hash";
+    private static final String K_RESET_EXPIRES = "reset_expires";
+    private static final String K_RESET_TRIES = "reset_tries";
+    private static final String K_RESET_SENT = "reset_sent_times";
 
     private Prefs() {
     }
@@ -238,6 +242,86 @@ final class Prefs {
     }
 
     // ---- App lock ----
+
+    /** Replaces the PIN (after a successful reset) and clears the wrong-PIN counters. */
+    static void setPin(Context c, String pin) {
+        sp(c).edit()
+                .putString(K_PIN_HASH, hash(pin))
+                .putInt(K_PIN_LEN, pin.length())
+                .putInt(K_APP_FAILS, 0)
+                .putLong(K_APP_WAIT, 0L)
+                .commit();
+    }
+
+    // ---- Forgot PIN: one-time code sent to the trusted contacts ----
+
+    /** Saves a new reset code (only its hash) valid until expiresAt, and records when it was sent. */
+    static void saveResetCode(Context c, String code, long now, long expiresAt) {
+        List<String> sent = new ArrayList<>();
+        for (String t : sp(c).getString(K_RESET_SENT, "").split(",")) {
+            try {
+                long v = Long.parseLong(t.trim());
+                if (now - v < 24L * 60L * 60L * 1000L) {
+                    sent.add(String.valueOf(v));
+                }
+            } catch (NumberFormatException ignored) {
+                // Skip.
+            }
+        }
+        sent.add(String.valueOf(now));
+        sp(c).edit()
+                .putString(K_RESET_HASH, hash("reset:" + code))
+                .putLong(K_RESET_EXPIRES, expiresAt)
+                .putInt(K_RESET_TRIES, 0)
+                .putString(K_RESET_SENT, TextUtils.join(",", sent))
+                .commit();
+    }
+
+    /** Times (ms) at which reset codes were sent in the last 24 hours. */
+    static List<Long> resetSentTimes(Context c, long now) {
+        List<Long> out = new ArrayList<>();
+        for (String t : sp(c).getString(K_RESET_SENT, "").split(",")) {
+            try {
+                long v = Long.parseLong(t.trim());
+                if (now - v < 24L * 60L * 60L * 1000L) {
+                    out.add(v);
+                }
+            } catch (NumberFormatException ignored) {
+                // Skip.
+            }
+        }
+        return out;
+    }
+
+    static boolean hasActiveResetCode(Context c, long now) {
+        SharedPreferences p = sp(c);
+        return p.contains(K_RESET_HASH) && now < p.getLong(K_RESET_EXPIRES, 0L)
+                && p.getInt(K_RESET_TRIES, 0) < 5;
+    }
+
+    /** Returns 1 when right (the code is used up), 0 when wrong, -1 when no valid code is left. */
+    static int checkResetCode(Context c, String code, long now) {
+        if (!hasActiveResetCode(c, now)) {
+            clearResetCode(c);
+            return -1;
+        }
+        SharedPreferences p = sp(c);
+        if (hash("reset:" + code.trim()).equals(p.getString(K_RESET_HASH, ""))) {
+            clearResetCode(c);
+            return 1;
+        }
+        int tries = p.getInt(K_RESET_TRIES, 0) + 1;
+        p.edit().putInt(K_RESET_TRIES, tries).commit();
+        if (tries >= 5) {
+            clearResetCode(c);
+            return -1;
+        }
+        return 0;
+    }
+
+    static void clearResetCode(Context c) {
+        sp(c).edit().remove(K_RESET_HASH).remove(K_RESET_EXPIRES).remove(K_RESET_TRIES).commit();
+    }
 
     static int pinLength(Context c) {
         return sp(c).getInt(K_PIN_LEN, 0);

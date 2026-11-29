@@ -71,4 +71,10 @@ final class Messages {
         return "PhoneGuard TEST from " + owner(c) + "'s phone. You are a trusted contact."
                 + " If the phone is stolen you will get alerts like this. " + location(l);
     }
+
+    static String resetCode(Context c, String code, Location l) {
+        return "PhoneGuard: someone asked to reset the PIN on " + owner(c) + "'s phone. Code: " + code
+                + " (15 min). Give it ONLY to " + owner(c) + " in person or on a call you trust."
+                + " If they did not ask, the phone may be stolen. " + location(l);
+    }
 }

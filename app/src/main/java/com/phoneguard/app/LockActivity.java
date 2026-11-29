@@ -19,6 +19,7 @@ import android.widget.TextView;
 public class LockActivity extends Activity {
     private static final int MAX_LEN = 8;
     private static final long WAIT_MS = 30_000L;
+    private static final int REQ_RESET = 40;
 
     private final StringBuilder entered = new StringBuilder();
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -35,14 +36,10 @@ public class LockActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
-        root.setFitsSystemWindows(true);
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{Ui.BRAND_DARK, Ui.BRAND, Ui.BRAND_LIGHT});
-        root.setBackground(bg);
         int pad = Ui.dp(this, 24);
-        root.setPadding(pad, Ui.dp(this, 56), pad, pad);
+        root.setPadding(pad, Ui.dp(this, 36), pad, pad);
 
-        FrameLayout badge = Ui.iconCircle(this, R.drawable.ic_shield, 0xFFFFFFFF, 0x33FFFFFF, 84);
+        FrameLayout badge = Ui.iconCircle(this, R.drawable.ic_shield, 0xFFFFFFFF, 0x33FFFFFF, 76);
         root.addView(badge);
 
         TextView title = Ui.text(this, getString(R.string.lock_title), 24, 0xFFFFFFFF, true);
@@ -61,7 +58,28 @@ public class LockActivity extends Activity {
         drawDots();
 
         root.addView(keypad());
-        setContentView(root);
+
+        TextView forgot = Ui.text(this, getString(R.string.lock_forgot), 15, 0xFFFFFFFF, true);
+        forgot.setGravity(Gravity.CENTER);
+        int fp = Ui.dp(this, 12);
+        forgot.setPadding(fp, fp, fp, fp);
+        forgot.setBackground(Ui.ripple(Ui.rounded(this, 0x00000000, 20), 0x33FFFFFF));
+        forgot.setOnClickListener(v -> startActivityForResult(
+                new android.content.Intent(this, ResetActivity.class), REQ_RESET));
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        flp.topMargin = Ui.dp(this, 8);
+        root.addView(forgot, flp);
+
+        // Scrolls on small screens so the keypad and "Forgot PIN?" are always reachable.
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setFitsSystemWindows(true);
+        scroll.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Ui.BRAND_DARK, Ui.BRAND, Ui.BRAND_LIGHT}));
+        scroll.addView(root, new android.widget.ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        setContentView(scroll);
         refreshWait();
     }
 
@@ -201,6 +219,16 @@ public class LockActivity extends Activity {
             int m = Ui.dp(this, 8);
             lp.setMargins(m, 0, m, 0);
             dots.addView(d, lp);
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_RESET && resultCode == RESULT_OK) {
+            finish();
+            overridePendingTransition(0, 0);
         }
     }
 

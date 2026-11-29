@@ -64,6 +64,11 @@
             android:noHistory="false" />
 
         <activity
+            android:name=".ResetActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".SetupActivity"
             android:exported="false"
             android:label="@string/setup_title"

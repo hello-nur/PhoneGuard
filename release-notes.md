@@ -1,8 +1,8 @@
-PhoneGuard 1.2.0
+PhoneGuard 1.2.1
 
-- NEW: App lock. PhoneGuard now asks for your PIN every time it opens, so a person who unlocks
-  the phone cannot change the contacts or turn the protection off. 3 wrong PINs send an alert
-  to your contacts with the location.
-- NEW DESIGN: a clean, modern look with a protection score, quick actions and a clear checklist.
-- EASIER EMAIL: no Gmail password any more. Just tap "Choose a Gmail from this phone" (or type
-  any email). Alerts are sent by the PhoneGuard mail service.
+- NEW: "Forgot PIN?" on the lock screen. A 6-digit code is sent only to your trusted contacts
+  (SMS) and your alert email, never shown on the phone. Get the code from your family and set
+  a new PIN. The code works for 15 minutes; 5 wrong tries cancel it; at most 5 codes a day.
+  The message also warns your family if the phone may be stolen, with its location.
+- After you set a PIN, the app now tells you clearly what it is for.
+- The lock screen scrolls on small phones.

@@ -15,11 +15,13 @@ final class Guard {
     static final String EXTRA_CARRIER = "task_carrier";
     static final String EXTRA_COUNT = "task_count";
     static final String EXTRA_APP_PIN = "task_app_pin";
+    static final String EXTRA_CODE = "task_code";
 
     static final String T_SIM_ALERT = "sim_alert";
     static final String T_WRONG_PIN = "wrong_pin";
     static final String T_LOST_TICK = "lost_tick";
     static final String T_TEST = "test";
+    static final String T_RESET_CODE = "reset_code";
 
     /** How long to wait for a fresh GPS fix when we have time (service or job). */
     static final long FULL_WAIT_MS = 45_000L;
@@ -122,6 +124,25 @@ final class Guard {
                 EventLog.add(c, "Lost-mode update sent to " + n + " number(s). " + Messages.location(l));
                 email(c, "PhoneGuard LOST MODE: " + ownerName(c) + "'s phone",
                         "Hourly Lost-mode update. / লস্ট মোডের ঘণ্টাভিত্তিক আপডেট।\n\n", -1, l);
+                return;
+            }
+            case T_RESET_CODE: {
+                String code = t.getString(EXTRA_CODE, "");
+                Location l = LocationHelper.get(c, waitMs);
+                int n = SmsHelper.sendToContacts(c, -1, Messages.resetCode(c, code, l), null);
+                // Never write the code itself into the log on the phone.
+                EventLog.add(c, "PIN reset code sent to " + n + " contact(s).");
+                email(c, "PhoneGuard PIN reset code for " + ownerName(c) + "'s phone",
+                        "Someone asked to reset the PhoneGuard PIN on this phone.\n"
+                                + "কেউ এই ফোনের ফোন রক্ষা পিন রিসেট করতে চেয়েছে।\n\n"
+                                + "CODE / কোড: " + code + "\n\n"
+                                + "Give this code ONLY to " + ownerName(c) + " in person or on a call where you"
+                                + " recognize the voice. If they did not ask for it, the phone may be stolen:"
+                                + " do not share the code.\n"
+                                + "শুধু মালিককে সামনাসামনি বা চেনা কণ্ঠের কলে কোডটি দিন। তিনি না চাইলে ফোনটি"
+                                + " চুরি হয়ে থাকতে পারে: কোড কাউকে দেবেন না।\n\n"
+                                + "The code works for 15 minutes.\n\n",
+                        -1, l);
                 return;
             }
             case T_TEST: {

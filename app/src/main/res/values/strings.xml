@@ -171,4 +171,28 @@
     <string name="label_mail_to">Emails that get alerts (up to 3)</string>
     <string name="toast_max_emails">Up to 3 email addresses</string>
     <string name="toast_need_email">Add an email address first</string>
+
+    <!-- Forgot PIN -->
+    <string name="lock_forgot">Forgot PIN?</string>
+    <string name="reset_title">Forgot PIN</string>
+    <string name="reset_step1">1. Send a code to your family</string>
+    <string name="reset_explain">A 6-digit code goes only to your trusted contacts and alert email. It is never shown on this phone, so a thief holding it cannot reset the PIN. Ask your family member for the code.</string>
+    <string name="reset_goes_to">The code goes to</string>
+    <string name="reset_send">Send the code</string>
+    <string name="reset_step2">2. Enter the code and a new PIN</string>
+    <string name="reset_code_label">Code from your family (6 digits)</string>
+    <string name="reset_new_pin">New PIN (4 to 8 digits)</string>
+    <string name="reset_confirm">Set new PIN</string>
+    <string name="reset_sent">Code sent. Ask your trusted contact for it. It works for 15 minutes.</string>
+    <string name="reset_wait">A code was sent just now. Try again in %1$d minutes.</string>
+    <string name="reset_too_many">Too many codes today. Try again tomorrow.</string>
+    <string name="reset_done">New PIN saved.</string>
+    <string name="reset_wrong_code">Wrong code. Check the SMS or email again.</string>
+    <string name="reset_no_code">No valid code. Send a new one.</string>
+    <string name="reset_no_way_title">No way to send a code</string>
+    <string name="reset_no_way">No trusted contact with SMS permission and no alert email is set, so a code cannot be sent. Use the last resort below.</string>
+    <string name="reset_last_title">Nobody got the code?</string>
+    <string name="reset_last">Last resort: in Settings, open Security, then Device admin apps, and turn PhoneGuard off. Then open Settings, Apps, PhoneGuard, Storage and tap Clear data. Open PhoneGuard and set it up again. This needs the phone screen lock, so a stranger cannot do it on a locked phone.</string>
+    <string name="pin_saved_title">Remember your PIN</string>
+    <string name="pin_saved_text">This PIN opens PhoneGuard. Write it down somewhere safe. If you forget it, tap Forgot PIN on the lock screen and a code will be sent to your trusted contacts.</string>
 </resources>
