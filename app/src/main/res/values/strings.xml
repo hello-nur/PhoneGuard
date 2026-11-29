@@ -13,7 +13,7 @@
     <string name="version_label">Version %1$s</string>
 
     <string name="st_setup">Trusted contacts and PIN are set</string>
-    <string name="st_sms">SMS permission (to send alerts and receive commands)</string>
+    <string name="st_sms">SMS permission (to send alerts)</string>
     <string name="st_phone">Phone permission (to see when the SIM changes)</string>
     <string name="st_sim_saved">Your own SIM card is saved</string>
     <string name="st_location">Location permission</string>
@@ -21,7 +21,7 @@
     <string name="st_location_on">Location (GPS) is turned on</string>
     <string name="st_notifications">Notifications allowed</string>
     <string name="st_battery">Battery saver will not stop the app</string>
-    <string name="st_admin">Device admin is on (LOCK command, wrong-PIN alert, harder to uninstall)</string>
+    <string name="st_admin">Device admin is on (wrong screen-lock alert, harder to uninstall)</string>
     <string name="st_screen_lock">Screen lock (PIN, pattern or password) is set</string>
 
     <string name="fix_setup">Set up now</string>
@@ -47,12 +47,10 @@
 
     <string name="btn_setup">Setup: contacts, PIN, IMEI</string>
     <string name="btn_test">Send a test alert</string>
-    <string name="btn_commands">SMS commands (how to use)</string>
     <string name="btn_report">Make a police report</string>
     <string name="btn_log">Activity log</string>
     <string name="btn_update">Check for updates</string>
 
-    <string name="commands_help">From any phone, send one of these SMS to the number of the SIM inside this phone. Use your PIN in place of 1234.\n\nLOCATE 1234\nReplies with the location.\n\nALARM 1234\nRings a loud alarm for 1 minute, even on silent.\n\nLOCK 1234\nLocks the screen (needs device admin).\n\nLOST 1234\nLost mode: sends the location about every hour.\n\nFOUND 1234\nStops Lost mode.\n\nIf the thief puts in a new SIM, your trusted contacts get an alert SMS from that new number. Send the commands to that number.\n\nAfter 5 wrong PINs in an hour, commands are ignored for the rest of that hour.</string>
 
     <string name="dialog_test">Send a test SMS with this phone\'s location to your %1$d trusted contact(s)? Normal SMS charges apply.</string>
     <string name="send">Send</string>
@@ -85,7 +83,7 @@
     <string name="update_failed">The update could not be installed. Try again later.</string>
 
     <!-- Setup -->
-    <string name="setup_intro">Trusted contacts are family or friends who will get the alert SMS. Tell them your PIN, so they can send commands to the phone.</string>
+    <string name="setup_intro">Trusted contacts are family or friends who will get the alert SMS. Tell them about PhoneGuard, so they know what to do when an alert arrives.</string>
     <string name="label_current_pin">Current PIN (needed to change anything)</string>
     <string name="label_owner">Your name</string>
     <string name="hint_owner">Name shown in the alert SMS</string>
@@ -133,6 +131,6 @@
     <string name="notif_working">Checking the phone security</string>
     <string name="notif_new_sim_title">New SIM card detected</string>
     <string name="notif_new_sim_text">%1$s. Tap if this is your SIM.</string>
-    <string name="admin_explanation">Lets PhoneGuard lock the screen by SMS, alert your contacts after wrong screen-lock attempts, and makes it harder to uninstall the app.</string>
+    <string name="admin_explanation">Lets PhoneGuard alert your contacts after wrong screen-lock attempts, and makes it harder to uninstall the app.</string>
     <string name="admin_disable_warning">Turning this off makes it easy for a thief to remove PhoneGuard.</string>
 </resources>

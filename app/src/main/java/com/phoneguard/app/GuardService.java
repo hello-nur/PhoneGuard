@@ -19,13 +19,10 @@ public class GuardService extends Service {
     private int lastStartId = 0;
 
     /**
-     * True when this service can safely become a foreground service for the task. Location tasks
-     * need the location permission and location turned on, or Android would stop the app.
+     * True when this service can safely become a foreground service for the task. Every task
+     * needs the location permission and location turned on, or Android would stop the app.
      */
     static boolean canRun(Context c, String type) {
-        if (Guard.T_ALARM.equals(type)) {
-            return true;
-        }
         return LocationHelper.hasPermission(c) && LocationHelper.isEnabled(c);
     }
 
@@ -72,9 +69,7 @@ public class GuardService extends Service {
     private void goForeground(String type) {
         Notification n = Notifs.guard(this);
         if (Build.VERSION.SDK_INT >= 29) {
-            int wanted = Guard.T_ALARM.equals(type)
-                    ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
-                    : ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
+            int wanted = ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
             try {
                 startForeground(Notifs.ID_GUARD, n, wanted);
                 return;

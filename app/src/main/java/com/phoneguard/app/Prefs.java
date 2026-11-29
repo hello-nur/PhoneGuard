@@ -33,8 +33,6 @@ final class Prefs {
     private static final String K_LOST_LAST = "lost_last_sent";
     private static final String K_LOST_TICKS = "lost_ticks";
     private static final String K_WRONG_PIN_LAST = "wrong_pin_last";
-    private static final String K_BAD_COUNT = "bad_cmd_count";
-    private static final String K_BAD_WINDOW = "bad_cmd_window";
 
     private Prefs() {
     }
@@ -210,26 +208,6 @@ final class Prefs {
         sp(c).edit().putLong(K_WRONG_PIN_LAST, now).commit();
     }
 
-    /** Wrong-PIN SMS commands: after 5 in one hour, commands are ignored until the hour ends. */
-    static boolean commandsLockedOut(Context c, long now) {
-        SharedPreferences p = sp(c);
-        long start = p.getLong(K_BAD_WINDOW, 0L);
-        if (now - start > 60L * 60L * 1000L) {
-            return false;
-        }
-        return p.getInt(K_BAD_COUNT, 0) >= 5;
-    }
-
-    static void recordBadCommand(Context c, long now) {
-        SharedPreferences p = sp(c);
-        long start = p.getLong(K_BAD_WINDOW, 0L);
-        int count = p.getInt(K_BAD_COUNT, 0);
-        if (now - start > 60L * 60L * 1000L) {
-            start = now;
-            count = 0;
-        }
-        p.edit().putLong(K_BAD_WINDOW, start).putInt(K_BAD_COUNT, count + 1).commit();
-    }
 
     private static Set<String> splitSet(String raw) {
         Set<String> out = new LinkedHashSet<>();

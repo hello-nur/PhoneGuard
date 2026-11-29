@@ -20,20 +20,4 @@ final class AdminHelper {
             return false;
         }
     }
-
-    static boolean lockNow(Context c) {
-        if (!isActive(c)) {
-            return false;
-        }
-        try {
-            DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
-            if (dpm == null) {
-                return false;
-            }
-            dpm.lockNow();
-            return true;
-        } catch (RuntimeException e) {
-            return false;
-        }
-    }
 }

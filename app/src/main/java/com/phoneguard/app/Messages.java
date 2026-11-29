@@ -53,17 +53,12 @@ final class Messages {
     static String simAlert(Context c, String carrier, Location l) {
         return "PhoneGuard ALERT: a NEW SIM (" + carrier + ") is in " + owner(c) + "'s phone ("
                 + device() + "). This SMS was sent from that new SIM, so the sender number is the"
-                + " SIM now in the phone. " + location(l) + imei(c)
-                + " Send LOCATE and the PIN to this number for a new location.";
+                + " SIM now in the phone. " + location(l) + imei(c);
     }
 
-    static String locate(Context c, Location l) {
-        return "PhoneGuard: " + owner(c) + "'s phone (" + device() + "). " + location(l);
-    }
 
     static String lostTick(Context c, Location l) {
-        return "PhoneGuard LOST MODE: " + owner(c) + "'s phone. " + location(l) + imei(c)
-                + " Send FOUND and the PIN to stop.";
+        return "PhoneGuard LOST MODE: " + owner(c) + "'s phone. " + location(l) + imei(c);
     }
 
     static String wrongPin(Context c, int fails, Location l) {
@@ -74,23 +69,5 @@ final class Messages {
     static String test(Context c, Location l) {
         return "PhoneGuard TEST from " + owner(c) + "'s phone. You are a trusted contact."
                 + " If the phone is stolen you will get alerts like this. " + location(l);
-    }
-
-    static String alarmStarted(Context c) {
-        return "PhoneGuard: alarm is ringing on " + owner(c) + "'s phone now.";
-    }
-
-    static String locked(Context c, boolean ok) {
-        return ok ? "PhoneGuard: " + owner(c) + "'s phone is locked now."
-                : "PhoneGuard: could not lock. Device admin is not turned on in the app.";
-    }
-
-    static String lostOn(Context c) {
-        return "PhoneGuard: Lost mode is ON. You will get the location about every hour."
-                + " Send FOUND and the PIN to stop.";
-    }
-
-    static String lostOff(Context c) {
-        return "PhoneGuard: Lost mode is OFF.";
     }
 }

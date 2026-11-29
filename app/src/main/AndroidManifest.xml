@@ -5,9 +5,8 @@
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
-    <!-- SMS alerts and SMS commands -->
+    <!-- SMS alerts (sending only; receiving SMS makes Play Protect block the install) -->
     <uses-permission android:name="android.permission.SEND_SMS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <!-- See which SIM cards are in the phone -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- Location for alerts -->
@@ -97,15 +96,6 @@
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name=".SmsCommandReceiver"
-            android:directBootAware="true"
-            android:exported="true"
-            android:permission="android.permission.BROADCAST_SMS">
-            <intent-filter android:priority="999">
-                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
-            </intent-filter>
-        </receiver>
 
         <receiver
             android:name=".AdminReceiver"

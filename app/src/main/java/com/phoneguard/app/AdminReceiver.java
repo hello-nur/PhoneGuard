@@ -8,8 +8,8 @@ import android.os.Bundle;
 import android.os.UserHandle;
 
 /**
- * Device admin: lets the LOCK command work, warns before the app can be uninstalled, and sends
- * an alert after 3 wrong screen-lock attempts.
+ * Device admin: warns before the app can be uninstalled, and sends an alert after 3 wrong
+ * screen-lock attempts.
  */
 public class AdminReceiver extends DeviceAdminReceiver {
 

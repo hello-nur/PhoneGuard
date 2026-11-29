@@ -13,7 +13,7 @@
     <string name="version_label">ভার্সন %1$s</string>
 
     <string name="st_setup">বিশ্বস্ত নম্বর ও পিন সেট করা আছে</string>
-    <string name="st_sms">এসএমএস অনুমতি (সতর্কবার্তা পাঠাতে ও কমান্ড পেতে)</string>
+    <string name="st_sms">এসএমএস অনুমতি (সতর্কবার্তা পাঠাতে)</string>
     <string name="st_phone">ফোন অনুমতি (সিম বদলানো বুঝতে)</string>
     <string name="st_sim_saved">আপনার নিজের সিম সেভ করা আছে</string>
     <string name="st_location">লোকেশন অনুমতি</string>
@@ -21,7 +21,7 @@
     <string name="st_location_on">লোকেশন (জিপিএস) চালু আছে</string>
     <string name="st_notifications">নোটিফিকেশন অনুমোদিত</string>
     <string name="st_battery">ব্যাটারি সেভার অ্যাপটি বন্ধ করবে না</string>
-    <string name="st_admin">ডিভাইস অ্যাডমিন চালু (LOCK কমান্ড, ভুল পিন সতর্কতা, আনইনস্টল করা কঠিন)</string>
+    <string name="st_admin">ডিভাইস অ্যাডমিন চালু (ভুল স্ক্রিন লক সতর্কতা, আনইনস্টল করা কঠিন)</string>
     <string name="st_screen_lock">স্ক্রিন লক (পিন, প্যাটার্ন বা পাসওয়ার্ড) সেট করা আছে</string>
 
     <string name="fix_setup">এখনই সেটআপ করুন</string>
@@ -47,12 +47,10 @@
 
     <string name="btn_setup">সেটআপ: নম্বর, পিন, আইএমইআই</string>
     <string name="btn_test">টেস্ট সতর্কবার্তা পাঠান</string>
-    <string name="btn_commands">এসএমএস কমান্ড (কীভাবে ব্যবহার করবেন)</string>
     <string name="btn_report">পুলিশ রিপোর্ট তৈরি করুন</string>
     <string name="btn_log">কার্যক্রমের লগ</string>
     <string name="btn_update">আপডেট আছে কিনা দেখুন</string>
 
-    <string name="commands_help">যেকোনো ফোন থেকে এই ফোনের ভেতরের সিমের নম্বরে নিচের যেকোনো এসএমএস পাঠান। 1234 এর জায়গায় আপনার পিন দিন।\n\nLOCATE 1234\nলোকেশন ফেরত পাঠায়।\n\nALARM 1234\n১ মিনিট জোরে অ্যালার্ম বাজায়, সাইলেন্ট থাকলেও।\n\nLOCK 1234\nস্ক্রিন লক করে (ডিভাইস অ্যাডমিন লাগবে)।\n\nLOST 1234\nলস্ট মোড: প্রায় প্রতি ঘণ্টায় লোকেশন পাঠায়।\n\nFOUND 1234\nলস্ট মোড বন্ধ করে।\n\nচোর নতুন সিম ঢোকালে আপনার বিশ্বস্ত মানুষরা সেই নতুন নম্বর থেকে সতর্কবার্তা পাবেন। কমান্ডগুলো সেই নম্বরে পাঠান।\n\nএক ঘণ্টায় ৫ বার ভুল পিন দিলে সেই ঘণ্টার বাকি সময় কমান্ড কাজ করবে না।</string>
 
     <string name="dialog_test">আপনার %1$d জন বিশ্বস্ত মানুষকে এই ফোনের লোকেশনসহ একটি টেস্ট এসএমএস পাঠাবেন? সাধারণ এসএমএস চার্জ কাটবে।</string>
     <string name="send">পাঠান</string>
@@ -85,7 +83,7 @@
     <string name="update_failed">আপডেট ইনস্টল করা যায়নি। পরে আবার চেষ্টা করুন।</string>
 
     <!-- Setup -->
-    <string name="setup_intro">বিশ্বস্ত মানুষ হলেন পরিবার বা বন্ধু, যারা সতর্কবার্তা এসএমএস পাবেন। তাদের আপনার পিন জানিয়ে রাখুন, যাতে তারা ফোনে কমান্ড পাঠাতে পারেন।</string>
+    <string name="setup_intro">বিশ্বস্ত মানুষ হলেন পরিবার বা বন্ধু, যারা সতর্কবার্তা এসএমএস পাবেন। তাদের ফোন রক্ষার কথা জানিয়ে রাখুন, যাতে সতর্কবার্তা এলে তারা কী করতে হবে বোঝেন।</string>
     <string name="label_current_pin">বর্তমান পিন (কিছু বদলাতে লাগবে)</string>
     <string name="label_owner">আপনার নাম</string>
     <string name="hint_owner">সতর্কবার্তা এসএমএসে যে নাম থাকবে</string>
@@ -133,6 +131,6 @@
     <string name="notif_working">ফোনের নিরাপত্তা দেখা হচ্ছে</string>
     <string name="notif_new_sim_title">নতুন সিম শনাক্ত হয়েছে</string>
     <string name="notif_new_sim_text">%1$s। এটি আপনার সিম হলে চাপুন।</string>
-    <string name="admin_explanation">এতে ফোন রক্ষা এসএমএস দিয়ে স্ক্রিন লক করতে পারে, ভুল স্ক্রিন লক দিলে আপনার পরিচিতদের জানাতে পারে, এবং অ্যাপটি আনইনস্টল করা কঠিন হয়।</string>
+    <string name="admin_explanation">এতে ভুল স্ক্রিন লক দিলে ফোন রক্ষা আপনার পরিচিতদের জানাতে পারে, এবং অ্যাপটি আনইনস্টল করা কঠিন হয়।</string>
     <string name="admin_disable_warning">এটি বন্ধ করলে চোর সহজেই ফোন রক্ষা মুছে ফেলতে পারবে।</string>
 </resources>

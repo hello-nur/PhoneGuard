@@ -16,8 +16,7 @@ final class SmsHelper {
     }
 
     static boolean hasPermissions(Context c) {
-        return c.checkSelfPermission(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
-                && c.checkSelfPermission(Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED;
+        return c.checkSelfPermission(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED;
     }
 
     /** Sends to the trusted contacts, plus one extra number if given. Returns how many were sent. */

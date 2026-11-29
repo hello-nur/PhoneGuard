@@ -46,7 +46,6 @@ public class MainActivity extends Activity {
         page.addView(Ui.button(this, getString(R.string.btn_setup),
                 v -> startActivity(new Intent(this, SetupActivity.class))));
         page.addView(Ui.button(this, getString(R.string.btn_test), v -> confirmTest()));
-        page.addView(Ui.button(this, getString(R.string.btn_commands), v -> showCommands()));
         page.addView(Ui.button(this, getString(R.string.btn_report),
                 v -> startActivity(new Intent(this, ReportActivity.class))));
         page.addView(Ui.button(this, getString(R.string.btn_log),
@@ -111,7 +110,7 @@ public class MainActivity extends Activity {
                 () -> startActivity(new Intent(this, SetupActivity.class)));
 
         row(SmsHelper.hasPermissions(this), R.string.st_sms, R.string.fix_allow,
-                () -> ask(REQ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS));
+                () -> ask(REQ_SMS, Manifest.permission.SEND_SMS));
 
         row(Watch.hasPhonePermission(this), R.string.st_phone, R.string.fix_allow,
                 () -> ask(REQ_PHONE, Manifest.permission.READ_PHONE_STATE));
@@ -315,13 +314,6 @@ public class MainActivity extends Activity {
                 .show();
     }
 
-    private void showCommands() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.btn_commands)
-                .setMessage(R.string.commands_help)
-                .setPositiveButton(R.string.ok, null)
-                .show();
-    }
 
     // ---------------- Updates ----------------
 

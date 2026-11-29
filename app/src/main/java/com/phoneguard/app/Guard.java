@@ -7,7 +7,7 @@ import android.location.Location;
 import android.os.Build;
 import android.os.Bundle;
 
-/** Runs the protection tasks: alerts, location replies, alarm. */
+/** Runs the protection tasks: new-SIM alert, wrong-PIN alert, Lost-mode location, test. */
 final class Guard {
     static final String EXTRA_TYPE = "task_type";
     static final String EXTRA_SUB = "task_sub";
@@ -16,8 +16,6 @@ final class Guard {
     static final String EXTRA_COUNT = "task_count";
 
     static final String T_SIM_ALERT = "sim_alert";
-    static final String T_LOCATE = "locate";
-    static final String T_ALARM = "alarm";
     static final String T_WRONG_PIN = "wrong_pin";
     static final String T_LOST_TICK = "lost_tick";
     static final String T_TEST = "test";
@@ -26,8 +24,6 @@ final class Guard {
     static final long FULL_WAIT_MS = 45_000L;
     /** How long to wait when Android only gives us a few seconds. */
     static final long QUICK_WAIT_MS = 5_000L;
-    static final long ALARM_MS = 60_000L;
-    private static final long QUICK_ALARM_MS = 8_000L;
 
     private Guard() {
     }
@@ -88,25 +84,8 @@ final class Guard {
     static void execute(Context c, Bundle t, long waitMs) {
         String type = t.getString(EXTRA_TYPE, "");
         int sub = t.getInt(EXTRA_SUB, -1);
-        String reply = t.getString(EXTRA_REPLY);
 
         switch (type) {
-            case T_ALARM: {
-                if (reply != null) {
-                    SmsHelper.send(c, sub, reply, Messages.alarmStarted(c));
-                }
-                EventLog.add(c, "Alarm ringing.");
-                Alarm.play(c, waitMs >= FULL_WAIT_MS ? ALARM_MS : QUICK_ALARM_MS);
-                return;
-            }
-            case T_LOCATE: {
-                Location l = LocationHelper.get(c, waitMs);
-                if (reply != null) {
-                    SmsHelper.send(c, sub, reply, Messages.locate(c, l));
-                }
-                EventLog.add(c, "Location sent. " + Messages.location(l));
-                return;
-            }
             case T_SIM_ALERT: {
                 String carrier = t.getString(EXTRA_CARRIER, "unknown");
                 Notifs.showNewSim(c, carrier);

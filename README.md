@@ -15,22 +15,21 @@ and both IMEI numbers. Give that SMS to the police along with your GD.
 | Feature | How |
 | --- | --- |
 | New SIM alert | SMS to up to 3 trusted contacts, with location and IMEI, sent from the new SIM |
-| `LOCATE 1234` | Replies with the location |
-| `ALARM 1234` | Loud alarm for 1 minute, even on silent |
-| `LOCK 1234` | Locks the screen (device admin) |
-| `LOST 1234` / `FOUND 1234` | Location about every hour / stop |
+| Lost mode | Turns on by itself after a new SIM; location about every hour |
 | Wrong screen lock | Alert after 3 wrong tries (device admin) |
 | Police report | Fills a bilingual report to share with the thana or APBn cyber team |
 | Updates | Finds new GitHub releases and installs them |
 
-`1234` = your own secret PIN. Send the commands to the number of the SIM inside the phone.
+The app only **sends** SMS. It does not read incoming SMS: Google Play Protect blocks
+apps installed outside the Play Store that receive SMS, because scam apps use that to steal
+OTP codes. Remote commands will come later through the website, over the internet.
 
 ## Install
 
 1. Open the **Releases** page of this repository on the phone and download the newest `.apk`.
 2. Open it and allow installing from this source.
 3. Open the app and make every item in the checklist green.
-4. On Android 13 and newer, Android blocks SMS and device admin for apps installed outside the
+4. On Android 13 and newer, Android may block SMS and device admin for apps installed outside the
    Play Store. Open **App info → ⋮ (top right) → Allow restricted settings**, then allow them.
 5. Tap **Send a test alert** and check that your contacts got it.
 
