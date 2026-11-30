@@ -25,6 +25,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- App updates from GitHub -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Phone-maker security apps, opened to let the user allow auto-start -->
