@@ -87,6 +87,10 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <activity
+            android:name=".AutoLocationActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".SetupActivity"
             android:exported="false"
             android:label="@string/setup_title"

@@ -238,8 +238,6 @@
     <string name="extra_autoloc_sub">কম্পিউটার দিয়ে একবার সেটআপ লাগবে</string>
     <string name="extra_autoloc_ready">প্রস্তুত: লস্ট মোডে ফোন রক্ষা লোকেশন আবার চালু করে</string>
     <string name="autoloc_ready_text">হয়ে গেছে। লস্ট মোডে বা নতুন সিমের পরে কেউ লোকেশন বন্ধ করলে ফোন রক্ষা নিজেই আবার চালু করবে। অ্যাপ মুছে আবার ইনস্টল করলে কম্পিউটার সেটআপ আবার করুন।</string>
-    <string name="autoloc_steps">অ্যান্ড্রয়েড কোনো অ্যাপকে নিজে লোকেশন চালু করতে দেয় না। কম্পিউটার দিয়ে একবার সেটআপ করলে লস্ট মোডে ফোন রক্ষা তা করতে পারে:\n\n১. এই ফোনে: Settings, About phone, Build number এ ৭ বার চাপুন। তারপর Developer options এ USB debugging চালু করুন (শাওমিতে USB debugging Security settings ও)।\n২. USB কেবল দিয়ে ফোন উইন্ডোজ পিসিতে লাগান এবং ফোনে debugging এর প্রশ্নে Allow দিন।\n৩. পিসিতে টার্মিনাল খুলে চালান:\nwinget install Google.PlatformTools\n৪. তারপর এই কমান্ড চালান (Copy চেপে কপি করুন):\n%1$s\n৫. এখানে ফিরে আসুন: এই ঘর সবুজ হবে। এরপর USB debugging বন্ধ করতে পারেন।</string>
-    <string name="btn_copy_command">কমান্ড কপি করুন</string>
     <string name="toast_copied">কপি হয়েছে</string>
     <string name="extra_qs">লক স্ক্রিনে কুইক সেটিংস লক করুন</string>
     <string name="extra_qs_sub">যাতে চোর লোকেশন, ডেটা বা ফ্লাইট মোড বন্ধ করতে না পারে</string>
@@ -248,4 +246,35 @@
     <string name="qs_oppo">ওয়ানপ্লাস, অপো, রিয়েলমি: Settings, Security (বা Password and security), Lock screen অপশনে লক স্ক্রিন থেকে quick settings নামানো বন্ধ করুন / quick settings ব্যবহারে আনলক চালু করুন। ভার্সনভেদে নাম আলাদা; Settings এ quick settings লিখে খুঁজুন।</string>
     <string name="qs_other">Settings খুলে quick settings বা lock screen লিখে খুঁজুন। কুইক সেটিংস ব্যবহারের আগে ফোন আনলক লাগবে এমন অপশন চালু করুন। অ্যান্ড্রয়েড ১৫ ও নতুনে গুগল সেটিংসে Theft protection ও চালু করুন।</string>
     <string name="btn_open_settings">সেটিংস খুলুন</string>
+
+    <!-- Auto Location guide -->
+    <string name="btn_copy">কপি</string>
+    <string name="al_ready_title">প্রস্তুত: ফোন রক্ষা লোকেশন চালু করতে পারে</string>
+    <string name="al_not_yet">এখনো হয়নি। ধাপগুলো অনুসরণ করে আবার দেখুন।</string>
+    <string name="al_why_title">কেন এটি লাগে</string>
+    <string name="al_why">অ্যান্ড্রয়েড কোনো অ্যাপকে নিজে লোকেশন (জিপিএস) চালু করতে দেয় না। চোর এটি বন্ধ করে দিতে পারে। একবারের এই সেটআপের পর লস্ট মোডে ফোন রক্ষা লোকেশন আবার চালু করতে পারে, ফলে আসল অবস্থান পাবেন। এটি ঐচ্ছিক: বাকি সবকিছু এটি ছাড়াই কাজ করে।</string>
+    <string name="al_need_title">যা লাগবে</string>
+    <string name="al_need">• একটি কম্পিউটার (উইন্ডোজ, ম্যাক বা লিনাক্স)\n• ডেটা ট্রান্সফার করতে পারে এমন একটি USB কেবল (সাধারণত ফোনের চার্জিং কেবলেই হয়)\n• মাত্র একবার, প্রায় ৫ মিনিট। ফোন রক্ষা মুছে আবার ইনস্টল করলে আবার করতে হবে।\n\nকম্পিউটার নেই? মোবাইলের দোকান বা কম্পিউটার আছে এমন বন্ধু এক মিনিটে করে দিতে পারবে।</string>
+    <string name="al_s1_title">Developer options চালু করুন (ফোনে)</string>
+    <string name="al_s1">Settings খুলে About phone এ যান। Build number খুঁজে ৭ বার চাপুন। চাইলে স্ক্রিন লক দিন। \"You are now a developer\" দেখাবে।\n\n• ওয়ানপ্লাস: Settings, About device, Version, Build number\n• স্যামসাং: Settings, About phone, Software information, Build number\n• শাওমি / রেডমি / পোকো: Settings, About phone, OS version (৭ বার চাপুন)\n• রিয়েলমি / অপো: Settings, About device, Version, Build number</string>
+    <string name="al_open_about">About phone খুলুন</string>
+    <string name="al_s2_title">USB debugging চালু করুন (ফোনে)</string>
+    <string name="al_s2">Settings, System (বা Additional settings), Developer options খুলুন। USB debugging চালু করে নিশ্চিত করুন।\n\n• শাওমি / রেডমি / পোকো: \"USB debugging (Security settings)\" ও চালু করুন। এর জন্য সিম কার্ড ও Mi অ্যাকাউন্ট লাগতে পারে।\n• অপো / রিয়েলমি: \"Disable permission monitoring\" দেখলে সেটি বন্ধ করুন।</string>
+    <string name="al_open_dev">Developer options খুলুন</string>
+    <string name="al_s3_title">ফোন কম্পিউটারে লাগান</string>
+    <string name="al_s3">USB কেবল দিয়ে ফোন ও কম্পিউটার যুক্ত করুন। ফোন USB এর কাজ জানতে চাইলে File transfer বেছে নিন।\n\nএরপর ফোনে \"Allow USB debugging?\" আসবে। \"Always allow from this computer\" টিক দিয়ে Allow চাপুন। না দেখালে কেবল খুলে আবার লাগান।</string>
+    <string name="al_s4_title">টার্মিনাল খুলুন (কম্পিউটারে)</string>
+    <string name="al_s4">টার্মিনাল হলো একটি উইন্ডো যেখানে কমান্ড লিখতে হয়।\n\n• উইন্ডোজ: Windows কী চাপুন, Terminal (বা PowerShell) লিখে Enter চাপুন।\n• ম্যাক: Cmd + Space চাপুন, Terminal লিখে Enter চাপুন।\n• লিনাক্স: Terminal অ্যাপ খুলুন।</string>
+    <string name="al_s5_title">অ্যান্ড্রয়েড টুল ADB ইনস্টল করুন (একবার)</string>
+    <string name="al_s5">উইন্ডোজ: নিচের প্রথম কমান্ডটি টার্মিনালে লিখে Enter চাপুন। শেষ হলে টার্মিনাল বন্ধ করে নতুন একটি খুলুন।\nম্যাক: দ্বিতীয় কমান্ডটি ব্যবহার করুন (Homebrew লাগে)।\n\nউইন্ডোজ যদি বলে winget চেনে না: নিচের ডাউনলোড পেজ খুলে \"SDK Platform-Tools for Windows\" নামান, zip খুলুন, platform-tools ফোল্ডারে যান, খালি জায়গায় রাইট-ক্লিক করে Open in Terminal চাপুন। সেখানে পরের ধাপগুলোতে adb এর জায়গায় .\\adb লিখুন।</string>
+    <string name="al_open_download">ডাউনলোড পেজ খুলুন</string>
+    <string name="al_s6_title">কম্পিউটার ফোন দেখছে কিনা দেখুন</string>
+    <string name="al_s6">এই কমান্ড লিখে Enter চাপুন। একটি কোড ও device শব্দসহ একটি লাইন দেখা উচিত।\n\n• \"unauthorized\": ফোনে তাকিয়ে Allow চাপুন, তারপর আবার চালান।\n• কিছুই দেখায় না: অন্য কেবল বা USB পোর্ট চেষ্টা করুন, ফোনে File transfer বেছে নিন এবং ধাপ ২ দেখুন।</string>
+    <string name="al_s7_title">ফোন রক্ষাকে অনুমতি দিন</string>
+    <string name="al_s7">এই কমান্ডটি হুবহু লিখে Enter চাপুন। কিছু না দেখালে বুঝবেন কাজ হয়েছে।</string>
+    <string name="al_s8_title">যাচাই করে শেষ করুন</string>
+    <string name="al_s8">এই স্ক্রিনে ফিরে নিচের \"আবার দেখুন\" চাপুন। উপরের অংশ সবুজ হবে।\n\nএখন ফোন খুলে নিতে পারেন। চাইলে USB debugging আবার বন্ধ করতে পারেন: অনুমতি থেকে যাবে।</string>
+    <string name="al_problems_title">সমস্যা?</string>
+    <string name="al_problems">• \"adb is not recognized\": ইনস্টলের পর টার্মিনাল বন্ধ করে নতুন খুলুন, অথবা platform-tools ফোল্ডারে .\\adb ব্যবহার করুন।\n• \"more than one device\": অন্য ফোনগুলো খুলে ফেলুন।\n• \"Unknown package com.phoneguard.app\": এই ফোনে ফোন রক্ষা ইনস্টল নেই।\n• শাওমিতে \"not allowed\" বা \"SecurityException\": ধাপ ২ থেকে USB debugging (Security settings) চালু করুন।\n• তবুও আটকে গেলে: মোবাইলের দোকানে যান; তাদের এক মিনিট লাগবে।</string>
+    <string name="al_check">আবার দেখুন</string>
 </resources>

@@ -26,6 +26,12 @@ The app only **sends** SMS. It does not read incoming SMS: Google Play Protect b
 apps installed outside the Play Store that receive SMS, because scam apps use that to steal
 OTP codes. Remote commands will come later through the website, over the internet.
 
+## Optional: turn Location on automatically
+
+A one-time computer setup lets PhoneGuard switch Location back on in Lost mode. Full guide
+(English and Bangla): [docs/AUTO-LOCATION.md](docs/AUTO-LOCATION.md). The same steps are in the
+app under Extra safety → Turn Location on automatically.
+
 ## Install
 
 1. Open the **Releases** page of this repository on the phone and download the newest `.apk`.

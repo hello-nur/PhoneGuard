@@ -1,9 +1,7 @@
-PhoneGuard 1.4.0
+PhoneGuard 1.4.1
 
-- NEW: Turn Location on automatically. After a one-time computer setup (see Extra safety →
-  "Turn Location on automatically"), PhoneGuard switches Location (GPS) back on by itself in
-  Lost mode, after a new SIM, and before "Locate now", so you still get the real position.
-- NEW: Location-off alert. If Location is switched off while the phone may be stolen and cannot be
-  turned back on, your contacts get an SMS, an email and a web alert with the last location and time.
-- NEW: How to lock Quick Settings on the lock screen for your phone brand (Extra safety).
-- The web dashboard now shows "Location OFF on the phone" and a rough area from the internet address.
+- NEW: A full step-by-step guide for "Turn Location on automatically" (Extra safety): what you need,
+  where Build number is on each phone brand, how to open the Terminal on the computer, how to
+  install ADB, every command with a Copy button, how to check it worked, and fixes for common
+  problems. English and Bangla.
+- The same guide for shops and helpers: docs/AUTO-LOCATION.md in the GitHub repository.

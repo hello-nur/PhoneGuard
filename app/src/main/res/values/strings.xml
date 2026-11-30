@@ -238,8 +238,6 @@
     <string name="extra_autoloc_sub">Needs a one-time setup with a computer</string>
     <string name="extra_autoloc_ready">Ready: in Lost mode PhoneGuard turns Location back on</string>
     <string name="autoloc_ready_text">Done. In Lost mode, or after a new SIM, PhoneGuard turns Location back on by itself if someone switches it off. If the app is removed and installed again, do the computer setup again.</string>
-    <string name="autoloc_steps">Android does not let apps turn Location on by themselves. A one-time computer setup allows PhoneGuard to do it in Lost mode:\n\n1. On this phone: Settings, About phone, tap Build number 7 times. Then in Developer options turn on USB debugging (on Xiaomi also USB debugging Security settings).\n2. Connect the phone to your Windows PC with a USB cable and allow the debugging question on the phone.\n3. On the PC, open a terminal and run:\nwinget install Google.PlatformTools\n4. Then run this command (tap Copy to copy it):\n%1$s\n5. Come back here: this item turns green. You can turn USB debugging off again.</string>
-    <string name="btn_copy_command">Copy command</string>
     <string name="toast_copied">Copied</string>
     <string name="extra_qs">Lock Quick Settings on the lock screen</string>
     <string name="extra_qs_sub">So a thief cannot turn off Location, data or flight mode</string>
@@ -248,4 +246,35 @@
     <string name="qs_oppo">OnePlus, Oppo, Realme: Settings, Security (or Password and security), find Lock screen options and turn off Pull down quick settings on the lock screen / turn on Unlock to use quick settings. Names differ by version; search Settings for quick settings.</string>
     <string name="qs_other">Open Settings and search for quick settings or lock screen. Turn on the option that requires unlocking the phone before Quick Settings can be used. On Android 15 and newer also turn on Theft protection in Google settings.</string>
     <string name="btn_open_settings">Open Settings</string>
+
+    <!-- Auto Location guide -->
+    <string name="btn_copy">Copy</string>
+    <string name="al_ready_title">Ready: PhoneGuard can turn Location on</string>
+    <string name="al_not_yet">Not done yet. Follow the steps, then check again.</string>
+    <string name="al_why_title">Why this is needed</string>
+    <string name="al_why">Android does not let any app turn Location (GPS) on by itself. A thief can switch it off. With this one-time setup, PhoneGuard can switch it back on in Lost mode, so you still get the real position. It is optional: everything else works without it.</string>
+    <string name="al_need_title">What you need</string>
+    <string name="al_need">• A computer (Windows, Mac or Linux)\n• A USB cable that can transfer data (the phone charging cable usually works)\n• About 5 minutes, only once. Repeat only if PhoneGuard is uninstalled and installed again.\n\nNo computer? A phone shop or a friend with a computer can do it in a minute.</string>
+    <string name="al_s1_title">Turn on Developer options (on the phone)</string>
+    <string name="al_s1">Open Settings, then About phone. Find Build number and tap it 7 times. Enter your screen lock if asked. You will see \"You are now a developer\".\n\n• OnePlus: Settings, About device, Version, Build number\n• Samsung: Settings, About phone, Software information, Build number\n• Xiaomi / Redmi / POCO: Settings, About phone, OS version (tap 7 times)\n• Realme / Oppo: Settings, About device, Version, Build number</string>
+    <string name="al_open_about">Open About phone</string>
+    <string name="al_s2_title">Turn on USB debugging (on the phone)</string>
+    <string name="al_s2">Open Settings, System (or Additional settings), Developer options. Turn on USB debugging and confirm.\n\n• Xiaomi / Redmi / POCO: also turn on \"USB debugging (Security settings)\". It may need a SIM card and a Mi account.\n• Oppo / Realme: also turn off \"Disable permission monitoring\" if you see it.</string>
+    <string name="al_open_dev">Open Developer options</string>
+    <string name="al_s3_title">Connect the phone to the computer</string>
+    <string name="al_s3">Plug the USB cable into the phone and the computer. If the phone asks what the USB is for, choose File transfer.\n\nThe phone then asks \"Allow USB debugging?\". Tick \"Always allow from this computer\" and tap Allow. If you do not see it, unplug and plug in again.</string>
+    <string name="al_s4_title">Open the Terminal (on the computer)</string>
+    <string name="al_s4">The Terminal is a window where you type commands.\n\n• Windows: press the Windows key, type Terminal (or PowerShell), press Enter.\n• Mac: press Cmd + Space, type Terminal, press Enter.\n• Linux: open the Terminal app.</string>
+    <string name="al_s5_title">Install the Android tool ADB (once)</string>
+    <string name="al_s5">Windows: type the first command below in the Terminal and press Enter. When it finishes, close the Terminal and open a new one.\nMac: use the second command (it needs Homebrew).\n\nIf Windows says winget is not recognized: open the download page below, download \"SDK Platform-Tools for Windows\", extract the zip, open the platform-tools folder, right-click an empty space and choose Open in Terminal. In that window type .\\adb instead of adb in the next steps.</string>
+    <string name="al_open_download">Open the download page</string>
+    <string name="al_s6_title">Check that the computer sees the phone</string>
+    <string name="al_s6">Type this command and press Enter. You should see a line with a code and the word device.\n\n• \"unauthorized\": look at the phone and tap Allow, then run it again.\n• Nothing listed: try another cable or USB port, choose File transfer on the phone, and check step 2.</string>
+    <string name="al_s7_title">Give PhoneGuard the permission</string>
+    <string name="al_s7">Type this command exactly and press Enter. If nothing is printed, it worked.</string>
+    <string name="al_s8_title">Check and finish</string>
+    <string name="al_s8">Come back to this screen and tap \"Check again\" below. The top turns green.\n\nNow you can unplug the phone. You may turn USB debugging off again: the permission stays.</string>
+    <string name="al_problems_title">Problems?</string>
+    <string name="al_problems">• \"adb is not recognized\": close the Terminal and open a new one after installing, or use .\\adb inside the platform-tools folder.\n• \"more than one device\": unplug other phones.\n• \"Unknown package com.phoneguard.app\": PhoneGuard is not installed on this phone.\n• \"not allowed\" or \"SecurityException\" on Xiaomi: turn on USB debugging (Security settings) from step 2.\n• Still stuck: ask a phone shop; it takes them a minute.</string>
+    <string name="al_check">Check again</string>
 </resources>
