@@ -11,13 +11,31 @@ import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
-/** Plays a loud alarm (even when the phone is on silent) and blocks until it ends. */
+/**
+ * Plays a loud alarm (even when the phone is on silent) and blocks until it ends or the owner
+ * stops it (notification or app, which needs the PhoneGuard PIN).
+ */
 final class Alarm {
+    private static volatile boolean stopRequested = false;
+    private static volatile boolean ringing = false;
+
     private Alarm() {
+    }
+
+    static boolean isRinging() {
+        return ringing;
+    }
+
+    /** Stops the alarm that is ringing now, if any. */
+    static void stop() {
+        stopRequested = true;
     }
 
     @SuppressWarnings("deprecation")
     static void play(Context c, long durationMs) {
+        stopRequested = false;
+        ringing = true;
+        Notifs.showAlarm(c);
         AudioManager am = c.getSystemService(AudioManager.class);
         int oldVolume = -1;
         if (am != null) {
@@ -79,10 +97,18 @@ final class Alarm {
         }
 
         try {
-            Thread.sleep(durationMs);
+            long end = System.currentTimeMillis() + durationMs;
+            while (!stopRequested && System.currentTimeMillis() < end) {
+                Thread.sleep(250);
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } finally {
+            ringing = false;
+            Notifs.cancelAlarm(c);
+            if (stopRequested) {
+                EventLog.add(c, "Alarm stopped by the owner.");
+            }
             if (player != null) {
                 try {
                     player.stop();

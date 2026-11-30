@@ -76,6 +76,13 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".StopAlarmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
             android:name=".SetupActivity"
             android:exported="false"
             android:label="@string/setup_title"

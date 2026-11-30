@@ -233,6 +233,16 @@ public class MainActivity extends Activity {
     }
 
     private void addBanners(LinearLayout body) {
+        if (Alarm.isRinging()) {
+            LinearLayout box = Ui.notice(this, R.drawable.ic_notifications, Ui.DANGER, Ui.DANGER_BG,
+                    getString(R.string.alarm_notif_title), getString(R.string.banner_alarm));
+            box.addView(Ui.dangerButton(this, getString(R.string.btn_stop_alarm), v -> {
+                Alarm.stop();
+                Ui.toast(this, getString(R.string.alarm_stopped));
+                body.postDelayed(this::refresh, 600);
+            }));
+            body.addView(box);
+        }
         String newSim = Prefs.pendingNewSim(this);
         if (newSim != null) {
             LinearLayout box = Ui.notice(this, R.drawable.ic_sim, Ui.DANGER, Ui.DANGER_BG,

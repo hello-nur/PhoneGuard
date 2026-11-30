@@ -225,4 +225,11 @@
     <string name="web_bad_password">পাসওয়ার্ড অন্তত ৮ অক্ষরের হতে হবে</string>
     <string name="web_need_name">আপনার নাম লিখুন</string>
     <string name="web_connecting">সংযুক্ত হচ্ছে</string>
+
+    <!-- Alarm -->
+    <string name="alarm_notif_title">ফোন রক্ষার অ্যালার্ম বাজছে</string>
+    <string name="alarm_notif_text">বন্ধ করতে চাপুন (ফোন রক্ষার পিন লাগবে)</string>
+    <string name="alarm_stopped">অ্যালার্ম বন্ধ হয়েছে</string>
+    <string name="banner_alarm">ওয়েব ড্যাশবোর্ড থেকে অ্যালার্ম চালু করা হয়েছে। ১ মিনিট পরে নিজেই বন্ধ হবে।</string>
+    <string name="btn_stop_alarm">অ্যালার্ম বন্ধ করুন</string>
 </resources>

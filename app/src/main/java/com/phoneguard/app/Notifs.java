@@ -15,6 +15,7 @@ final class Notifs {
     static final String CH_ALERT = "alerts";
     static final int ID_GUARD = 1;
     static final int ID_NEW_SIM = 2;
+    static final int ID_ALARM = 3;
 
     private Notifs() {
     }
@@ -75,6 +76,41 @@ final class Notifs {
             nm.notify(ID_NEW_SIM, n);
         } catch (RuntimeException ignored) {
             // Notifications are optional.
+        }
+    }
+
+    /** "Alarm ringing, tap to stop": opens StopAlarmActivity, which asks for the PhoneGuard PIN. */
+    static void showAlarm(Context c) {
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm == null) {
+            return;
+        }
+        Intent open = new Intent(c, StopAlarmActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        PendingIntent pi = PendingIntent.getActivity(c, 3, open,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification n = builder(c, CH_ALERT)
+                .setSmallIcon(R.drawable.ic_stat_shield)
+                .setContentTitle(c.getString(R.string.alarm_notif_title))
+                .setContentText(c.getString(R.string.alarm_notif_text))
+                .setContentIntent(pi)
+                .setOngoing(true)
+                .setCategory(Notification.CATEGORY_ALARM)
+                .build();
+        try {
+            nm.notify(ID_ALARM, n);
+        } catch (RuntimeException ignored) {
+            // Notifications are optional.
+        }
+    }
+
+    static void cancelAlarm(Context c) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm != null) {
+            nm.cancel(ID_ALARM);
         }
     }
 }

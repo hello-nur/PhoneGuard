@@ -1,4 +1,5 @@
-PhoneGuard 1.3.1
+PhoneGuard 1.3.2
 
-- Fixed: the web dashboard and alert emails showed the network as "unknown". They now show
-  mobile data or Wi-Fi (with the Wi-Fi name when Android allows it).
+- NEW: Stop the alarm. While the alarm rings, a notification "PhoneGuard alarm is ringing" appears.
+  Tap it and enter your PhoneGuard PIN to stop it. Or open the app (PIN) and tap "Stop the alarm".
+  A thief cannot stop it without your PIN; it still stops by itself after 1 minute.

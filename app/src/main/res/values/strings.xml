@@ -225,4 +225,11 @@
     <string name="web_bad_password">The password must be at least 8 characters</string>
     <string name="web_need_name">Type your name</string>
     <string name="web_connecting">Connecting</string>
+
+    <!-- Alarm -->
+    <string name="alarm_notif_title">PhoneGuard alarm is ringing</string>
+    <string name="alarm_notif_text">Tap to stop it (your PhoneGuard PIN is needed)</string>
+    <string name="alarm_stopped">Alarm stopped</string>
+    <string name="banner_alarm">The alarm was started from the web dashboard. It stops by itself after 1 minute.</string>
+    <string name="btn_stop_alarm">Stop the alarm</string>
 </resources>
