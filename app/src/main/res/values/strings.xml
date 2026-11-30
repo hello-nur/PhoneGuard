@@ -29,7 +29,7 @@
 
     <string name="banner_new_sim">A new SIM (%1$s) was found in this phone and your trusted contacts were alerted. If this is your own SIM, confirm it with your PIN.</string>
     <string name="btn_trust_sim">This is my SIM</string>
-    <string name="banner_lost">Lost mode is ON. The phone sends its location to your trusted contacts about every hour.</string>
+    <string name="banner_lost">Lost mode is ON. The phone sends its location about every hour, and it locks again every time someone unlocks it.</string>
     <string name="btn_lost_off">Turn off Lost mode</string>
 
     <string name="btn_update">Check for updates</string>
@@ -113,8 +113,8 @@
     <string name="notif_working">Checking the phone security</string>
     <string name="notif_new_sim_title">New SIM card detected</string>
     <string name="notif_new_sim_text">%1$s. Tap if this is your SIM.</string>
-    <string name="admin_explanation">Lets PhoneGuard alert your contacts after wrong screen-lock attempts, and makes it harder to uninstall the app.</string>
-    <string name="admin_disable_warning">Turning this off makes it easy for a thief to remove PhoneGuard.</string>
+    <string name="admin_explanation">Lets PhoneGuard lock the phone in Lost mode, alert your contacts after wrong screen-lock attempts, erase the phone from the website if you choose, and makes it harder to uninstall the app.</string>
+    <string name="admin_disable_warning">PhoneGuard locked the phone and alerted the owner. Owner: to remove PhoneGuard without an alert, use Remove PhoneGuard inside the app.</string>
 
     <!-- Email alerts -->
     <string name="st_email">Email alerts</string>
@@ -192,7 +192,7 @@
     <string name="reset_no_way_title">No way to send a code</string>
     <string name="reset_no_way">No trusted contact with SMS permission and no alert email is set, so a code cannot be sent. Use the last resort below.</string>
     <string name="reset_last_title">Nobody got the code?</string>
-    <string name="reset_last">Last resort: in Settings, open Security, then Device admin apps, and turn PhoneGuard off. Then open Settings, Apps, PhoneGuard, Storage and tap Clear data. Open PhoneGuard and set it up again. This needs the phone screen lock, so a stranger cannot do it on a locked phone.</string>
+    <string name="reset_last">Last resort: in Settings, open Security, then Device admin apps, and turn PhoneGuard off. The phone locks once and your contacts get an alert; unlock it and confirm again. Then open Settings, Apps, PhoneGuard, Storage and tap Clear data. Open PhoneGuard and set it up again. This needs the phone screen lock, so a stranger cannot do it on a locked phone.</string>
     <string name="pin_saved_title">Remember your PIN</string>
     <string name="pin_saved_text">This PIN opens PhoneGuard. Write it down somewhere safe. If you forget it, tap Forgot PIN on the lock screen and a code will be sent to your trusted contacts.</string>
 
@@ -277,4 +277,18 @@
     <string name="al_problems_title">Problems?</string>
     <string name="al_problems">• \"adb is not recognized\": close the Terminal and open a new one after installing, or use .\\adb inside the platform-tools folder.\n• \"more than one device\": unplug other phones.\n• \"Unknown package com.phoneguard.app\": PhoneGuard is not installed on this phone.\n• \"not allowed\" or \"SecurityException\" on Xiaomi: turn on USB debugging (Security settings) from step 2.\n• Still stuck: ask a phone shop; it takes them a minute.</string>
     <string name="al_check">Check again</string>
+    <string name="sub_admin_refresh">Tap Allow to let the website erase the phone if it is stolen</string>
+    <string name="notif_lost_title">This phone is LOST</string>
+    <string name="notif_lost_text">Found it? Please call %1$s. The phone locks again each time it is unlocked.</string>
+    <string name="notif_lost_text_plain">Found it? Please return it to the owner. The phone locks again each time it is unlocked.</string>
+    <string name="notif_lost_prompt_title">Owner? Tap to enter your PhoneGuard PIN</string>
+    <string name="notif_lost_prompt_text">Within 10 seconds, or the phone locks again.</string>
+    <string name="lost_screen_title">Lost mode is on</string>
+    <string name="lost_screen_text">Right PIN. Turn Lost mode off to use the phone normally again. Keep it on if the phone is still missing.</string>
+    <string name="btn_keep_lost">Keep Lost mode on</string>
+    <string name="toast_lost_off">Lost mode is off.</string>
+    <string name="btn_remove_app">Remove PhoneGuard from this phone</string>
+    <string name="dialog_remove_title">Remove PhoneGuard?</string>
+    <string name="dialog_remove_text">This turns off all protection and opens the uninstall screen. No alert is sent. Your web dashboard keeps the history.</string>
+    <string name="btn_remove_confirm">Remove</string>
 </resources>

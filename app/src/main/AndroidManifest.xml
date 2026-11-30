@@ -24,6 +24,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Lost-mode lock: locks the phone again after every unlock while it is Lost -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- "Remove PhoneGuard" in the app opens the uninstall screen -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -80,6 +84,12 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".LostActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="" />
+
+        <activity
             android:name=".StopAlarmActivity"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -112,6 +122,16 @@
             android:directBootAware="true"
             android:exported="false"
             android:foregroundServiceType="location|mediaPlayback" />
+
+        <service
+            android:name=".LostLockService"
+            android:directBootAware="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Anti-theft Lost mode: locks the phone again after each unlock while the owner has reported it lost." />
+        </service>
 
         <service
             android:name=".GuardJobService"

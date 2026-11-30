@@ -28,6 +28,16 @@ public class AdminReceiver extends DeviceAdminReceiver {
 
     @Override
     public CharSequence onDisableRequested(Context context, Intent intent) {
+        if (Prefs.isSetupDone(context) && !Prefs.ownerRemoving(context)) {
+            // Someone is turning the protection off in Settings (the owner uses "Remove PhoneGuard"
+            // in the app, with the PIN). Lock the screen and tell the owner at once.
+            boolean locked = LostLock.lockScreen(context);
+            EventLog.add(context, "Someone tried to turn off PhoneGuard's protection"
+                    + (locked ? "; the screen was locked." : "."));
+            if (Prefs.allowAdminOffAlert(context)) {
+                Guard.dispatch(context, Guard.task(Guard.T_ADMIN_OFF, -1, null), null);
+            }
+        }
         return context.getString(R.string.admin_disable_warning);
     }
 
@@ -38,7 +48,15 @@ public class AdminReceiver extends DeviceAdminReceiver {
 
     @Override
     public void onDisabled(Context context, Intent intent) {
+        LostLock.stop(context);
+        if (Prefs.ownerRemoving(context)) {
+            EventLog.add(context, "Device admin turned off by the owner.");
+            return;
+        }
         EventLog.add(context, "Device admin turned off.");
+        if (Prefs.isSetupDone(context) && Prefs.allowAdminOffAlert(context)) {
+            Guard.dispatch(context, Guard.task(Guard.T_ADMIN_OFF, -1, null), goAsync());
+        }
     }
 
     private void handleFailed(Context context) {

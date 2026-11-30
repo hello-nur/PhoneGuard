@@ -23,6 +23,7 @@ final class Guard {
     static final String T_TEST = "test";
     static final String T_RESET_CODE = "reset_code";
     static final String T_LOCATION_OFF = "location_off";
+    static final String T_ADMIN_OFF = "admin_off";
 
     /** How long to wait for a fresh GPS fix when we have time (service or job). */
     static final long FULL_WAIT_MS = 45_000L;
@@ -165,6 +166,24 @@ final class Guard {
                                 + "The last known location and the IP address below help the police.\n\n",
                         -1, l);
                 Cloud.event(c, "location_off", "Location was switched off at " + when, l);
+                return;
+            }
+            case T_ADMIN_OFF: {
+                LocationGuard.turnOn(c);
+                Location l = LocationHelper.get(c, Math.min(waitMs, 20_000L));
+                String when = new java.text.SimpleDateFormat("dd MMM HH:mm", java.util.Locale.US).format(new java.util.Date());
+                int n = SmsHelper.sendToContacts(c, -1, Messages.adminOff(c, when, l), null);
+                EventLog.add(c, "Protection-off alert sent to " + n + " contact(s).");
+                email(c, "PhoneGuard ALERT: someone is removing PhoneGuard from " + ownerName(c) + "'s phone",
+                        "Someone opened Settings and turned off PhoneGuard's protection at " + when + ".\n"
+                                + "If this was not the owner, the phone may be stolen and PhoneGuard may be"
+                                + " uninstalled soon. Keep these details for the police.\n"
+                                + "কেউ " + when + " এ সেটিংস থেকে ফোন রক্ষার সুরক্ষা বন্ধ করেছে। মালিক না হলে ফোনটি"
+                                + " চুরি হয়ে থাকতে পারে এবং শীঘ্রই অ্যাপটি মুছে ফেলা হতে পারে। তথ্যগুলো পুলিশের জন্য রাখুন।\n\n",
+                        -1, l);
+                Cloud.event(c, "admin_off", "Someone turned off PhoneGuard's protection in Settings at " + when
+                        + ". PhoneGuard may be uninstalled soon.", l);
+                Cloud.sync(c, false);
                 return;
             }
             case T_TEST: {

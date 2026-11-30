@@ -240,6 +240,18 @@ public class LockActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        LostLock.pinScreenVisible = true;
+    }
+
+    @Override
+    protected void onPause() {
+        LostLock.pinScreenVisible = false;
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();

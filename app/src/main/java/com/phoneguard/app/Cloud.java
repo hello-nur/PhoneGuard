@@ -214,6 +214,7 @@ final class Cloud {
         String key = String.valueOf(id);
         String status = "done";
         String result;
+        boolean wipeAfterAck = false;
         if (done.contains(key)) {
             result = "already done";
         } else {
@@ -229,11 +230,25 @@ final class Cloud {
                 case "lost_on":
                     Prefs.setLost(c, true, null, System.currentTimeMillis());
                     LocationGuard.turnOn(c);
-                    result = "Lost mode on";
+                    LostLock.ensure(c);
+                    result = AdminHelper.isActive(c) ? "Lost mode on, phone locks after every unlock"
+                            : "Lost mode on (screen lock off: device admin is off)";
                     break;
                 case "lost_off":
                     Prefs.setLost(c, false, null, System.currentTimeMillis());
+                    LostLock.stop(c);
                     result = "Lost mode off";
+                    break;
+                case "wipe":
+                    if (AdminHelper.canWipe(c)) {
+                        wipeAfterAck = true;
+                        result = "erasing the phone now";
+                    } else {
+                        status = "failed";
+                        result = AdminHelper.isActive(c)
+                                ? "not allowed yet: on the phone open PhoneGuard and tap Device admin to allow Erase"
+                                : "not possible: PhoneGuard's protection (device admin) is off";
+                    }
                     break;
                 case "alarm":
                     Alarm.play(c, Guard.ALARM_MS);
@@ -267,6 +282,18 @@ final class Cloud {
         ack.put("result", result);
         request(Prefs.cloudUrl(c), "/devices/" + Prefs.cloudDevice(c) + "/commands/" + id + "/ack",
                 Prefs.cloudToken(c), ack);
+        if (wipeAfterAck) {
+            EventLog.add(c, "Erasing the phone (web command).");
+            try {
+                AdminHelper.wipe(c);
+            } catch (RuntimeException e) {
+                EventLog.add(c, "Erase failed: " + e.getClass().getSimpleName());
+                JSONObject ev = new JSONObject();
+                ev.put("kind", "info");
+                ev.put("message", "Erase failed on the phone: " + e.getClass().getSimpleName());
+                request(Prefs.cloudUrl(c), "/devices/" + Prefs.cloudDevice(c) + "/events", Prefs.cloudToken(c), ev);
+            }
+        }
     }
 
     // ---------------- Events ----------------
@@ -301,8 +328,15 @@ final class Cloud {
     private static void flushEvents(Context c) throws Exception {
         JSONArray q = new JSONArray(Prefs.cloudPendingEvents(c));
         while (q.length() > 0) {
-            request(Prefs.cloudUrl(c), "/devices/" + Prefs.cloudDevice(c) + "/events",
-                    Prefs.cloudToken(c), q.getJSONObject(0));
+            try {
+                request(Prefs.cloudUrl(c), "/devices/" + Prefs.cloudDevice(c) + "/events",
+                        Prefs.cloudToken(c), q.getJSONObject(0));
+            } catch (ApiException e) {
+                // An older website may not know a new kind of alert (422): drop it, keep the rest.
+                if (e.code != 422) {
+                    throw e;
+                }
+            }
             q.remove(0);
             Prefs.setCloudPendingEvents(c, q.toString());
         }

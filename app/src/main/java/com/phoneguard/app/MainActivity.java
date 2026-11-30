@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
         AppLock.guard(this);
         Scheduler.ensurePeriodic(this);
         Watch.trustSimsIfMissing(this);
+        LostLock.ensure(this);
         refresh();
         if (Prefs.cloudConnected(this)
                 && System.currentTimeMillis() - Prefs.cloudLastSync(this) > 5L * 60L * 1000L) {
@@ -176,6 +177,54 @@ public class MainActivity extends Activity {
         version.setPadding(0, Ui.dp(this, 20), 0, 0);
         body.addView(version, Ui.matchWrap());
         body.addView(Ui.secondaryButton(this, getString(R.string.btn_update), v -> checkUpdate(true)));
+
+        if (Prefs.isSetupDone(this)) {
+            TextView remove = Ui.text(this, getString(R.string.btn_remove_app), 14, Ui.DANGER, true);
+            remove.setGravity(Gravity.CENTER);
+            int rp = Ui.dp(this, 14);
+            remove.setPadding(rp, rp, rp, rp);
+            remove.setOnClickListener(v -> confirmRemove());
+            body.addView(remove, Ui.matchWrap());
+        }
+    }
+
+    /** The owner's way to uninstall: PIN first, then no alert is sent and the phone is not locked. */
+    private void confirmRemove() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_remove_title)
+                .setMessage(R.string.dialog_remove_text)
+                .setPositiveButton(R.string.btn_remove_confirm, (d, w) ->
+                        Ui.askPin(this, getString(R.string.btn_remove_app), ok -> {
+                            if (!ok) {
+                                Ui.toast(this, getString(R.string.toast_wrong_pin));
+                                return;
+                            }
+                            removeApp();
+                        }))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void removeApp() {
+        Prefs.setOwnerRemoving(this, System.currentTimeMillis() + 5L * 60L * 1000L);
+        EventLog.add(this, "The owner is removing PhoneGuard.");
+        final android.content.Context app = getApplicationContext();
+        new Thread(() -> Cloud.event(app, "owner_removed",
+                "The owner removed PhoneGuard from this phone (with the PhoneGuard PIN).", null), "remove").start();
+        LostLock.stop(this);
+        try {
+            DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
+            if (dpm != null && AdminHelper.isActive(this)) {
+                dpm.removeActiveAdmin(AdminHelper.component(this));
+            }
+        } catch (RuntimeException ignored) {
+            // The uninstall screen below says if it is still blocked.
+        }
+        // Give Android a moment to drop the device admin before asking to uninstall.
+        page.postDelayed(() -> {
+            Intent i = new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + getPackageName()));
+            Ui.open(this, i);
+        }, 1200);
     }
 
     private View hero(int done, int total) {
@@ -272,7 +321,8 @@ public class MainActivity extends Activity {
             box.addView(Ui.dangerButton(this, getString(R.string.btn_lost_off), v ->
                     Ui.askPin(this, getString(R.string.btn_lost_off), ok -> {
                         if (ok) {
-                            Prefs.setLost(this, false, null, System.currentTimeMillis());
+                            LostLock.endByOwner(this);
+                            Ui.toast(this, getString(R.string.toast_lost_off));
                         } else {
                             Ui.toast(this, getString(R.string.toast_wrong_pin));
                         }
@@ -360,8 +410,10 @@ public class MainActivity extends Activity {
         }
         list.add(new Check(isBatteryFree(), R.drawable.ic_battery, R.string.st_battery,
                 R.string.sub_battery, R.string.fix_allow, this::askBattery));
-        list.add(new Check(AdminHelper.isActive(this), R.drawable.ic_shield, R.string.st_admin,
-                R.string.sub_admin, R.string.fix_turn_on, this::askAdmin));
+        boolean adminOn = AdminHelper.isActive(this);
+        list.add(new Check(adminOn && AdminHelper.canWipe(this), R.drawable.ic_shield, R.string.st_admin,
+                adminOn ? R.string.sub_admin_refresh : R.string.sub_admin,
+                adminOn ? R.string.fix_allow : R.string.fix_turn_on, this::askAdmin));
         list.add(new Check(isScreenLockSet(), R.drawable.ic_lock, R.string.st_screen_lock,
                 R.string.sub_screen_lock, R.string.fix_set,
                 () -> Ui.open(this, new Intent(Settings.ACTION_SECURITY_SETTINGS))));

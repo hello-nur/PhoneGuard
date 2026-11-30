@@ -220,6 +220,43 @@ final class Prefs {
                 .commit();
     }
 
+    // ---- Lost-mode lock and protection-off alert ----
+
+    private static final String K_ADMIN_OFF_LAST = "admin_off_last";
+    private static final String K_OWNER_REMOVING_UNTIL = "owner_removing_until";
+    private static final String K_LOST_UNLOCK_LAST = "lost_unlock_last";
+
+    /** Protection-off alerts are sent at most once every 10 minutes. */
+    static synchronized boolean allowAdminOffAlert(Context c) {
+        long now = System.currentTimeMillis();
+        long last = sp(c).getLong(K_ADMIN_OFF_LAST, 0L);
+        if (now - last < 10L * 60L * 1000L && now >= last) {
+            return false;
+        }
+        sp(c).edit().putLong(K_ADMIN_OFF_LAST, now).commit();
+        return true;
+    }
+
+    /** The owner is removing PhoneGuard from inside the app (with the PIN): no alert for that. */
+    static void setOwnerRemoving(Context c, long until) {
+        sp(c).edit().putLong(K_OWNER_REMOVING_UNTIL, until).commit();
+    }
+
+    static boolean ownerRemoving(Context c) {
+        return System.currentTimeMillis() < sp(c).getLong(K_OWNER_REMOVING_UNTIL, 0L);
+    }
+
+    /** "Someone unlocked the lost phone" goes to the website at most once every 15 minutes. */
+    static synchronized boolean allowLostUnlockReport(Context c) {
+        long now = System.currentTimeMillis();
+        long last = sp(c).getLong(K_LOST_UNLOCK_LAST, 0L);
+        if (now - last < 15L * 60L * 1000L && now >= last) {
+            return false;
+        }
+        sp(c).edit().putLong(K_LOST_UNLOCK_LAST, now).commit();
+        return true;
+    }
+
     // ---- Email alerts ----
 
     /** Email alerts are on when at least one address is set. */

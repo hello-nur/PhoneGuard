@@ -29,7 +29,7 @@
 
     <string name="banner_new_sim">এই ফোনে একটি নতুন সিম (%1$s) পাওয়া গেছে এবং আপনার বিশ্বস্ত মানুষদের জানানো হয়েছে। এটি আপনার নিজের সিম হলে পিন দিয়ে নিশ্চিত করুন।</string>
     <string name="btn_trust_sim">এটি আমার সিম</string>
-    <string name="banner_lost">লস্ট মোড চালু। ফোনটি প্রায় প্রতি ঘণ্টায় আপনার বিশ্বস্ত মানুষদের লোকেশন পাঠাচ্ছে।</string>
+    <string name="banner_lost">লস্ট মোড চালু। ফোনটি প্রায় প্রতি ঘণ্টায় লোকেশন পাঠাচ্ছে, আর কেউ লক খুললেই আবার লক হয়ে যাবে।</string>
     <string name="btn_lost_off">লস্ট মোড বন্ধ করুন</string>
 
     <string name="btn_update">আপডেট আছে কিনা দেখুন</string>
@@ -113,8 +113,8 @@
     <string name="notif_working">ফোনের নিরাপত্তা দেখা হচ্ছে</string>
     <string name="notif_new_sim_title">নতুন সিম শনাক্ত হয়েছে</string>
     <string name="notif_new_sim_text">%1$s। এটি আপনার সিম হলে চাপুন।</string>
-    <string name="admin_explanation">এতে ভুল স্ক্রিন লক দিলে ফোন রক্ষা আপনার পরিচিতদের জানাতে পারে, এবং অ্যাপটি আনইনস্টল করা কঠিন হয়।</string>
-    <string name="admin_disable_warning">এটি বন্ধ করলে চোর সহজেই ফোন রক্ষা মুছে ফেলতে পারবে।</string>
+    <string name="admin_explanation">এতে ফোন রক্ষা লস্ট মোডে ফোন লক করতে পারে, ভুল স্ক্রিন লক দিলে আপনার পরিচিতদের জানাতে পারে, চাইলে ওয়েবসাইট থেকে ফোন মুছে ফেলতে পারে, এবং অ্যাপটি আনইনস্টল করা কঠিন হয়।</string>
+    <string name="admin_disable_warning">ফোন রক্ষা ফোনটি লক করেছে এবং মালিককে জানিয়েছে। মালিক: সতর্কবার্তা ছাড়া মুছতে অ্যাপের ভেতরের \"ফোন রক্ষা সরান\" ব্যবহার করুন।</string>
 
     <!-- Email alerts -->
     <string name="st_email">ইমেইল সতর্কবার্তা</string>
@@ -192,7 +192,7 @@
     <string name="reset_no_way_title">কোড পাঠানোর উপায় নেই</string>
     <string name="reset_no_way">এসএমএস অনুমতিসহ কোনো বিশ্বস্ত নম্বর বা সতর্কবার্তার ইমেইল সেট করা নেই, তাই কোড পাঠানো যাবে না। নিচের শেষ উপায়টি ব্যবহার করুন।</string>
     <string name="reset_last_title">কেউ কোড পায়নি?</string>
-    <string name="reset_last">শেষ উপায়: সেটিংসে Security, তারপর Device admin apps খুলে ফোন রক্ষা বন্ধ করুন। তারপর সেটিংস, Apps, ফোন রক্ষা, Storage খুলে Clear data চাপুন। ফোন রক্ষা খুলে আবার সেটআপ করুন। এর জন্য ফোনের স্ক্রিন লক লাগে, তাই লক করা ফোনে অপরিচিত কেউ এটি করতে পারবে না।</string>
+    <string name="reset_last">শেষ উপায়: সেটিংসে Security, তারপর Device admin apps খুলে ফোন রক্ষা বন্ধ করুন। ফোন একবার লক হবে এবং আপনার পরিচিতরা সতর্কবার্তা পাবেন; লক খুলে আবার নিশ্চিত করুন। তারপর সেটিংস, Apps, ফোন রক্ষা, Storage খুলে Clear data চাপুন। ফোন রক্ষা খুলে আবার সেটআপ করুন। এর জন্য ফোনের স্ক্রিন লক লাগে, তাই লক করা ফোনে অপরিচিত কেউ এটি করতে পারবে না।</string>
     <string name="pin_saved_title">আপনার পিন মনে রাখুন</string>
     <string name="pin_saved_text">এই পিন দিয়ে ফোন রক্ষা খোলে। নিরাপদ কোথাও লিখে রাখুন। ভুলে গেলে লক স্ক্রিনে পিন ভুলে গেছেন? চাপুন, আপনার বিশ্বস্ত মানুষদের কাছে একটি কোড যাবে।</string>
 
@@ -277,4 +277,18 @@
     <string name="al_problems_title">সমস্যা?</string>
     <string name="al_problems">• \"adb is not recognized\": ইনস্টলের পর টার্মিনাল বন্ধ করে নতুন খুলুন, অথবা platform-tools ফোল্ডারে .\\adb ব্যবহার করুন।\n• \"more than one device\": অন্য ফোনগুলো খুলে ফেলুন।\n• \"Unknown package com.phoneguard.app\": এই ফোনে ফোন রক্ষা ইনস্টল নেই।\n• শাওমিতে \"not allowed\" বা \"SecurityException\": ধাপ ২ থেকে USB debugging (Security settings) চালু করুন।\n• তবুও আটকে গেলে: মোবাইলের দোকানে যান; তাদের এক মিনিট লাগবে।</string>
     <string name="al_check">আবার দেখুন</string>
+    <string name="sub_admin_refresh">চুরি হলে ওয়েবসাইট থেকে ফোন মুছে ফেলার অনুমতি দিতে Allow চাপুন</string>
+    <string name="notif_lost_title">এই ফোনটি হারানো</string>
+    <string name="notif_lost_text">পেয়েছেন? দয়া করে %1$s নম্বরে কল করুন। প্রতিবার লক খুললে ফোনটি আবার লক হয়ে যাবে।</string>
+    <string name="notif_lost_text_plain">পেয়েছেন? দয়া করে মালিককে ফেরত দিন। প্রতিবার লক খুললে ফোনটি আবার লক হয়ে যাবে।</string>
+    <string name="notif_lost_prompt_title">আপনি মালিক? ফোন রক্ষা পিন দিতে চাপুন</string>
+    <string name="notif_lost_prompt_text">১০ সেকেন্ডের মধ্যে, নইলে ফোন আবার লক হবে।</string>
+    <string name="lost_screen_title">লস্ট মোড চালু</string>
+    <string name="lost_screen_text">পিন ঠিক আছে। ফোন আবার স্বাভাবিকভাবে ব্যবহার করতে লস্ট মোড বন্ধ করুন। ফোন এখনও হারানো থাকলে চালু রাখুন।</string>
+    <string name="btn_keep_lost">লস্ট মোড চালু রাখুন</string>
+    <string name="toast_lost_off">লস্ট মোড বন্ধ হয়েছে।</string>
+    <string name="btn_remove_app">এই ফোন থেকে ফোন রক্ষা সরান</string>
+    <string name="dialog_remove_title">ফোন রক্ষা সরাবেন?</string>
+    <string name="dialog_remove_text">এতে সব সুরক্ষা বন্ধ হবে এবং আনইনস্টলের স্ক্রিন খুলবে। কোনো সতর্কবার্তা যাবে না। ওয়েব ড্যাশবোর্ডে ইতিহাস থেকে যাবে।</string>
+    <string name="btn_remove_confirm">সরান</string>
 </resources>

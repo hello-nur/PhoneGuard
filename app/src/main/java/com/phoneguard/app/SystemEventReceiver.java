@@ -11,6 +11,7 @@ public class SystemEventReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         Scheduler.ensurePeriodic(context);
+        LostLock.ensure(context);
         Bundle task = Watch.newSimTask(context);
         if (task != null) {
             Guard.dispatch(context, task, goAsync());

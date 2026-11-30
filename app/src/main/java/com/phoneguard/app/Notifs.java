@@ -16,6 +16,8 @@ final class Notifs {
     static final int ID_GUARD = 1;
     static final int ID_NEW_SIM = 2;
     static final int ID_ALARM = 3;
+    static final int ID_LOST = 4;
+    static final int ID_LOST_PROMPT = 5;
 
     private Notifs() {
     }
@@ -111,6 +113,70 @@ final class Notifs {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm != null) {
             nm.cancel(ID_ALARM);
+        }
+    }
+
+    /** Shown on the lock screen while the phone is Lost (the Lost-mode lock's notification). */
+    static Notification lost(Context c) {
+        java.util.List<String> contacts = Prefs.contacts(c);
+        String text = contacts.isEmpty() ? c.getString(R.string.notif_lost_text_plain)
+                : c.getString(R.string.notif_lost_text, contacts.get(0));
+        Notification.Builder b = builder(c, CH_ALERT)
+                .setSmallIcon(R.drawable.ic_stat_shield)
+                .setContentTitle(c.getString(R.string.notif_lost_title))
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC);
+        return b.build();
+    }
+
+    /** "Owner? Enter your PhoneGuard PIN" right after the lost phone is unlocked. */
+    @SuppressWarnings("deprecation")
+    static void showLostPrompt(Context c) {
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm == null) {
+            return;
+        }
+        Intent open = new Intent(c, LostActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(c, 5, open,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification.Builder b = builder(c, CH_ALERT)
+                .setSmallIcon(R.drawable.ic_stat_shield)
+                .setContentTitle(c.getString(R.string.notif_lost_prompt_title))
+                .setContentText(c.getString(R.string.notif_lost_prompt_text))
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setPriority(Notification.PRIORITY_HIGH);
+        if (Build.VERSION.SDK_INT >= 26) {
+            b.setTimeoutAfter(LostLock.ENTER_PIN_MS + 2_000L);
+        }
+        try {
+            nm.notify(ID_LOST_PROMPT, b.build());
+        } catch (RuntimeException ignored) {
+            // Notifications are optional.
+        }
+    }
+
+    static void cancelLostPrompt(Context c) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm != null) {
+            nm.cancel(ID_LOST_PROMPT);
+        }
+    }
+
+    static void cancelLost(Context c) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (nm != null) {
+            nm.cancel(ID_LOST_PROMPT);
+            nm.cancel(ID_LOST);
         }
     }
 }

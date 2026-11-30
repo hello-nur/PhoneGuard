@@ -43,8 +43,10 @@ public class GuardJobService extends JobService {
                     Guard.execute(app, tick, Guard.FULL_WAIT_MS);
                 }
                 LocationGuard.check(app);
+                LostLock.ensure(app);
                 // Report to the web dashboard and carry out its commands.
                 Cloud.sync(app, Prefs.isLost(app));
+                LostLock.ensure(app);
             } catch (Throwable t) {
                 EventLog.add(app, "Check error: " + t.getClass().getSimpleName());
             } finally {
