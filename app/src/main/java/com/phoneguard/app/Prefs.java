@@ -44,6 +44,15 @@ final class Prefs {
     private static final String K_RESET_EXPIRES = "reset_expires";
     private static final String K_RESET_TRIES = "reset_tries";
     private static final String K_RESET_SENT = "reset_sent_times";
+    private static final String K_CLOUD_URL = "cloud_url";
+    private static final String K_API_DEFAULT = "api_default_url";
+    private static final String K_CLOUD_TOKEN = "cloud_token";
+    private static final String K_CLOUD_EMAIL = "cloud_email";
+    private static final String K_CLOUD_DEVICE = "cloud_device";
+    private static final String K_CLOUD_LAST = "cloud_last_sync";
+    private static final String K_CLOUD_ERROR = "cloud_error";
+    private static final String K_CLOUD_DONE = "cloud_done_cmds";
+    private static final String K_CLOUD_EVENTS = "cloud_pending_events";
 
     private Prefs() {
     }
@@ -239,6 +248,93 @@ final class Prefs {
 
     static void saveRelay(Context c, String url, String key) {
         sp(c).edit().putString(K_RELAY_URL, url).putString(K_RELAY_KEY, key).commit();
+    }
+
+    // ---- Web dashboard (PhoneGuard Admin) ----
+
+    /** The server address published in config.json, shown as a suggestion. */
+    static String defaultApiUrl(Context c) {
+        return sp(c).getString(K_API_DEFAULT, "");
+    }
+
+    static void saveDefaultApiUrl(Context c, String url) {
+        sp(c).edit().putString(K_API_DEFAULT, url).commit();
+    }
+
+    static String cloudUrl(Context c) {
+        return sp(c).getString(K_CLOUD_URL, "");
+    }
+
+    static String cloudToken(Context c) {
+        return sp(c).getString(K_CLOUD_TOKEN, "");
+    }
+
+    static String cloudEmail(Context c) {
+        return sp(c).getString(K_CLOUD_EMAIL, "");
+    }
+
+    static String cloudDevice(Context c) {
+        return sp(c).getString(K_CLOUD_DEVICE, "");
+    }
+
+    static boolean cloudConnected(Context c) {
+        return !cloudToken(c).isEmpty() && !cloudDevice(c).isEmpty() && !cloudUrl(c).isEmpty();
+    }
+
+    static void saveCloudLogin(Context c, String url, String email, String token) {
+        sp(c).edit().putString(K_CLOUD_URL, url).putString(K_CLOUD_EMAIL, email)
+                .putString(K_CLOUD_TOKEN, token).commit();
+    }
+
+    static void saveCloudDevice(Context c, String id) {
+        sp(c).edit().putString(K_CLOUD_DEVICE, id).commit();
+    }
+
+    static void saveCloudUrl(Context c, String url) {
+        sp(c).edit().putString(K_CLOUD_URL, url).commit();
+    }
+
+    /** Forgets the login (the phone id is kept, so connecting again updates the same phone). */
+    static void clearCloudLogin(Context c) {
+        sp(c).edit().remove(K_CLOUD_TOKEN).remove(K_CLOUD_EVENTS).commit();
+    }
+
+    static long cloudLastSync(Context c) {
+        return sp(c).getLong(K_CLOUD_LAST, 0L);
+    }
+
+    static String cloudError(Context c) {
+        return sp(c).getString(K_CLOUD_ERROR, "");
+    }
+
+    static void setCloudResult(Context c, long when, String error) {
+        SharedPreferences.Editor e = sp(c).edit().putString(K_CLOUD_ERROR, error == null ? "" : error);
+        if (error == null) {
+            e.putLong(K_CLOUD_LAST, when);
+        }
+        e.commit();
+    }
+
+    static String cloudDoneCommands(Context c) {
+        return sp(c).getString(K_CLOUD_DONE, "");
+    }
+
+    static void setCloudDoneCommands(Context c, String csv) {
+        sp(c).edit().putString(K_CLOUD_DONE, csv).commit();
+    }
+
+    static String cloudPendingEvents(Context c) {
+        return sp(c).getString(K_CLOUD_EVENTS, "[]");
+    }
+
+    static void setCloudPendingEvents(Context c, String json) {
+        sp(c).edit().putString(K_CLOUD_EVENTS, json).commit();
+    }
+
+    /** Applies a PIN chosen on the website (only its hash travels). */
+    static void setPinHash(Context c, String pinHash, int len) {
+        sp(c).edit().putString(K_PIN_HASH, pinHash).putInt(K_PIN_LEN, len)
+                .putInt(K_APP_FAILS, 0).putLong(K_APP_WAIT, 0L).commit();
     }
 
     // ---- App lock ----

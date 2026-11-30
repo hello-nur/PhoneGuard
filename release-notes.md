@@ -1,8 +1,8 @@
-PhoneGuard 1.2.1
+PhoneGuard 1.3.0
 
-- NEW: "Forgot PIN?" on the lock screen. A 6-digit code is sent only to your trusted contacts
-  (SMS) and your alert email, never shown on the phone. Get the code from your family and set
-  a new PIN. The code works for 15 minutes; 5 wrong tries cancel it; at most 5 codes a day.
-  The message also warns your family if the phone may be stolen, with its location.
-- After you set a PIN, the app now tells you clearly what it is for.
-- The lock screen scrolls on small phones.
+- NEW: Web dashboard. Connect this phone to your PhoneGuard Admin website (home screen → Extra
+  safety → Web dashboard). From any computer you can then see the phone on a map with battery,
+  SIM and IP address, see all alerts, and send commands: Locate now, Lost mode on/off, Ring a loud
+  alarm, Reset the PhoneGuard PIN.
+- The phone reports about every 15 minutes (more often with a fresh GPS fix in Lost mode), and
+  runs the commands at its next report. It needs internet for this.

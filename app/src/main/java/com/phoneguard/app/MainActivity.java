@@ -79,6 +79,11 @@ public class MainActivity extends Activity {
         Scheduler.ensurePeriodic(this);
         Watch.trustSimsIfMissing(this);
         refresh();
+        if (Prefs.cloudConnected(this)
+                && System.currentTimeMillis() - Prefs.cloudLastSync(this) > 5L * 60L * 1000L) {
+            final android.content.Context app = getApplicationContext();
+            new Thread(() -> Cloud.sync(app, false), "web-sync").start();
+        }
         if (!updateChecked) {
             updateChecked = true;
             RemoteConfig.refreshAsync(this);
@@ -138,6 +143,12 @@ public class MainActivity extends Activity {
         body.addView(Ui.section(this, getString(R.string.extra_safety)));
         LinearLayout extra = Ui.card(this);
         extra.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 6));
+        boolean web = Prefs.cloudConnected(this);
+        extra.addView(Ui.row(this, R.drawable.ic_refresh, web ? Ui.OK : Ui.BRAND, Ui.OK_BG,
+                getString(R.string.web_title),
+                web ? getString(R.string.web_connected_as, Prefs.cloudEmail(this)) : getString(R.string.web_not_connected),
+                null, v -> startActivity(new Intent(this, WebActivity.class))));
+        extra.addView(Ui.divider(this));
         extra.addView(Ui.row(this, R.drawable.ic_account, Ui.INFO, Ui.INFO_BG,
                 getString(R.string.extra_google), getString(R.string.extra_google_sub), null,
                 v -> Ui.open(this, new Intent(Settings.ACTION_SYNC_SETTINGS))));

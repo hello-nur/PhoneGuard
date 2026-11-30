@@ -195,4 +195,34 @@
     <string name="reset_last">শেষ উপায়: সেটিংসে Security, তারপর Device admin apps খুলে ফোন রক্ষা বন্ধ করুন। তারপর সেটিংস, Apps, ফোন রক্ষা, Storage খুলে Clear data চাপুন। ফোন রক্ষা খুলে আবার সেটআপ করুন। এর জন্য ফোনের স্ক্রিন লক লাগে, তাই লক করা ফোনে অপরিচিত কেউ এটি করতে পারবে না।</string>
     <string name="pin_saved_title">আপনার পিন মনে রাখুন</string>
     <string name="pin_saved_text">এই পিন দিয়ে ফোন রক্ষা খোলে। নিরাপদ কোথাও লিখে রাখুন। ভুলে গেলে লক স্ক্রিনে পিন ভুলে গেছেন? চাপুন, আপনার বিশ্বস্ত মানুষদের কাছে একটি কোড যাবে।</string>
+
+    <!-- Web dashboard -->
+    <string name="web_title">ওয়েব ড্যাশবোর্ড</string>
+    <string name="web_connected">সংযুক্ত</string>
+    <string name="web_connected_as">%1$s হিসেবে সংযুক্ত</string>
+    <string name="web_not_connected">সংযুক্ত নয়। যেকোনো কম্পিউটার থেকে ম্যাপে ফোন দেখুন</string>
+    <string name="web_never">কখনো না</string>
+    <string name="web_last_sync">শেষ আপডেট পাঠানো</string>
+    <string name="web_problem">শেষ সমস্যা</string>
+    <string name="web_server">সার্ভারের ঠিকানা</string>
+    <string name="web_how_title">কীভাবে কাজ করে</string>
+    <string name="web_how">এই ফোন প্রায় প্রতি ১৫ মিনিটে (লস্ট মোডে আরও ঘন ঘন) লোকেশন, ব্যাটারি ও সিমের তথ্য পাঠায়। ওয়েবসাইটের কমান্ড (লোকেট, লস্ট মোড, অ্যালার্ম, নতুন পিন) পরের আপডেটে চলে। ইন্টারনেট লাগে।</string>
+    <string name="web_sync_now">এখনই আপডেট পাঠান</string>
+    <string name="web_syncing">পাঠানো হচ্ছে</string>
+    <string name="web_synced">আপডেট পাঠানো হয়েছে</string>
+    <string name="web_disconnect">এই ফোন বিচ্ছিন্ন করুন</string>
+    <string name="web_disconnect_confirm">এই ফোনটি ওয়েব ড্যাশবোর্ড থেকে বিচ্ছিন্ন করবেন? পরে আবার সংযুক্ত করতে পারবেন।</string>
+    <string name="web_intro_title">ওয়েব থেকে এই ফোন দেখুন ও নিয়ন্ত্রণ করুন</string>
+    <string name="web_intro">আপনার PhoneGuard Admin অ্যাকাউন্টের ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন, অথবা এখানে নতুন অ্যাকাউন্ট খুলুন।</string>
+    <string name="web_server_help">আপনার PhoneGuard Admin ওয়েবসাইটের https ঠিকানা।</string>
+    <string name="web_email">ইমেইল</string>
+    <string name="web_password">পাসওয়ার্ড</string>
+    <string name="web_login">লগইন করে সংযুক্ত করুন</string>
+    <string name="web_create">অ্যাকাউন্ট খুলে সংযুক্ত করুন</string>
+    <string name="web_create_instead">নতুন? অ্যাকাউন্ট খুলুন</string>
+    <string name="web_login_instead">অ্যাকাউন্ট আছে? লগইন করুন</string>
+    <string name="web_bad_url">ওয়েবসাইটের পুরো https ঠিকানা লিখুন</string>
+    <string name="web_bad_password">পাসওয়ার্ড অন্তত ৮ অক্ষরের হতে হবে</string>
+    <string name="web_need_name">আপনার নাম লিখুন</string>
+    <string name="web_connecting">সংযুক্ত হচ্ছে</string>
 </resources>

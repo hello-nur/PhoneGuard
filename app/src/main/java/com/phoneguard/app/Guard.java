@@ -27,6 +27,8 @@ final class Guard {
     static final long FULL_WAIT_MS = 45_000L;
     /** How long to wait when Android only gives us a few seconds. */
     static final long QUICK_WAIT_MS = 5_000L;
+    /** How long the alarm from the web dashboard rings. */
+    static final long ALARM_MS = 60_000L;
 
     private Guard() {
     }
@@ -102,6 +104,7 @@ final class Guard {
                                 + "SMS alert sent to " + n + " trusted contact(s)"
                                 + (n == 0 ? " (failed: maybe no SMS balance)" : "") + ".\n\n",
                         sub, l);
+                Cloud.event(c, "new_sim", carrier, l);
                 return;
             }
             case T_WRONG_PIN: {
@@ -116,6 +119,7 @@ final class Guard {
                                 + (appPin ? "কেউ পরপর " + fails + " বার ভুল PhoneGuard পিন দিয়েছে।\n\n"
                                 : "কেউ পরপর " + fails + " বার ভুল স্ক্রিন লক দিয়েছে।\n\n"),
                         -1, l);
+                Cloud.event(c, "wrong_pin", "Wrong " + what + " " + fails + " times", l);
                 return;
             }
             case T_LOST_TICK: {
@@ -124,6 +128,7 @@ final class Guard {
                 EventLog.add(c, "Lost-mode update sent to " + n + " number(s). " + Messages.location(l));
                 email(c, "PhoneGuard LOST MODE: " + ownerName(c) + "'s phone",
                         "Hourly Lost-mode update. / লস্ট মোডের ঘণ্টাভিত্তিক আপডেট।\n\n", -1, l);
+                Cloud.event(c, "lost_mode", "Hourly Lost-mode update", l);
                 return;
             }
             case T_RESET_CODE: {
@@ -143,6 +148,7 @@ final class Guard {
                                 + " চুরি হয়ে থাকতে পারে: কোড কাউকে দেবেন না।\n\n"
                                 + "The code works for 15 minutes.\n\n",
                         -1, l);
+                Cloud.event(c, "pin_reset", "Someone asked for a PIN reset code", l);
                 return;
             }
             case T_TEST: {
@@ -152,6 +158,7 @@ final class Guard {
                 email(c, "PhoneGuard TEST from " + ownerName(c) + "'s phone",
                         "This is a test. If the phone is stolen, you get an email like this.\n"
                                 + "এটি একটি পরীক্ষা। ফোন চুরি হলে আপনি এমন একটি ইমেইল পাবেন।\n\n", -1, l);
+                Cloud.event(c, "test", "Test alert", l);
                 return;
             }
             default:

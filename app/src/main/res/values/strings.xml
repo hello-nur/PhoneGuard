@@ -195,4 +195,34 @@
     <string name="reset_last">Last resort: in Settings, open Security, then Device admin apps, and turn PhoneGuard off. Then open Settings, Apps, PhoneGuard, Storage and tap Clear data. Open PhoneGuard and set it up again. This needs the phone screen lock, so a stranger cannot do it on a locked phone.</string>
     <string name="pin_saved_title">Remember your PIN</string>
     <string name="pin_saved_text">This PIN opens PhoneGuard. Write it down somewhere safe. If you forget it, tap Forgot PIN on the lock screen and a code will be sent to your trusted contacts.</string>
+
+    <!-- Web dashboard -->
+    <string name="web_title">Web dashboard</string>
+    <string name="web_connected">Connected</string>
+    <string name="web_connected_as">Connected as %1$s</string>
+    <string name="web_not_connected">Not connected. See your phone on a map from any computer</string>
+    <string name="web_never">never</string>
+    <string name="web_last_sync">Last update sent</string>
+    <string name="web_problem">Last problem</string>
+    <string name="web_server">Server address</string>
+    <string name="web_how_title">How it works</string>
+    <string name="web_how">This phone sends its location, battery and SIM details about every 15 minutes (or faster in Lost mode). Commands from the website (Locate, Lost mode, Alarm, new PIN) run at the next update. It needs internet.</string>
+    <string name="web_sync_now">Send an update now</string>
+    <string name="web_syncing">Sending</string>
+    <string name="web_synced">Update sent</string>
+    <string name="web_disconnect">Disconnect this phone</string>
+    <string name="web_disconnect_confirm">Disconnect this phone from the web dashboard? You can connect again later.</string>
+    <string name="web_intro_title">See and control this phone from the web</string>
+    <string name="web_intro">Log in with the email and password of your PhoneGuard Admin account, or create a new account here.</string>
+    <string name="web_server_help">The https address of your PhoneGuard Admin website.</string>
+    <string name="web_email">Email</string>
+    <string name="web_password">Password</string>
+    <string name="web_login">Log in and connect</string>
+    <string name="web_create">Create account and connect</string>
+    <string name="web_create_instead">New here? Create an account</string>
+    <string name="web_login_instead">Already have an account? Log in</string>
+    <string name="web_bad_url">Type the full https address of the website</string>
+    <string name="web_bad_password">The password must be at least 8 characters</string>
+    <string name="web_need_name">Type your name</string>
+    <string name="web_connecting">Connecting</string>
 </resources>

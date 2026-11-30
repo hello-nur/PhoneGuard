@@ -32,6 +32,11 @@ final class RemoteConfig {
         return new String[]{Prefs.relayUrl(c), Prefs.relayKey(c)};
     }
 
+    /** Suggested PhoneGuard Admin address from config.json (may be empty). */
+    static String apiUrl(Context c) {
+        return Prefs.defaultApiUrl(c);
+    }
+
     private static void fetch(Context c) {
         HttpURLConnection con = null;
         try {
@@ -48,6 +53,10 @@ final class RemoteConfig {
             String key = o.optString("mailRelayKey", "").trim();
             if (url.isEmpty() || url.startsWith("https://")) {
                 Prefs.saveRelay(c, url, key);
+            }
+            String api = o.optString("apiUrl", "").trim();
+            if (api.isEmpty() || api.startsWith("https://")) {
+                Prefs.saveDefaultApiUrl(c, api);
             }
         } catch (Exception ignored) {
             // Keep the saved settings.

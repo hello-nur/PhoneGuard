@@ -42,6 +42,8 @@ public class GuardJobService extends JobService {
                 if (tick != null) {
                     Guard.execute(app, tick, Guard.FULL_WAIT_MS);
                 }
+                // Report to the web dashboard and carry out its commands.
+                Cloud.sync(app, Prefs.isLost(app));
             } catch (Throwable t) {
                 EventLog.add(app, "Check error: " + t.getClass().getSimpleName());
             } finally {

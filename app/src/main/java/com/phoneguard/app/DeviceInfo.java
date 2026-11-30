@@ -64,7 +64,7 @@ final class DeviceInfo {
         sb.append('\n');
 
         sb.append("INTERNET\n");
-        line(sb, "  Connection", connection(c));
+        line(sb, "  Connection", connectionName(c));
         line(sb, "  Public IP", publicIp());
         sb.append("  (The police can ask the mobile operator or Wi-Fi provider who used this IP\n"
                 + "  address at this exact time.)\n\n");
@@ -77,9 +77,21 @@ final class DeviceInfo {
         sb.append(label).append(": ").append(value).append('\n');
     }
 
-    /** The SIM's own phone number. Many SIMs in Bangladesh do not store it, so it can be empty. */
-    @SuppressWarnings("deprecation")
+    /** The SIM's own phone number for the email, with a note when it is not known. */
     static String number(Context c, int subId) {
+        String n = rawNumber(c, subId);
+        if (n == null) {
+            boolean allowed = c.checkSelfPermission(Manifest.permission.READ_PHONE_STATE)
+                    == PackageManager.PERMISSION_GRANTED;
+            return allowed ? "not stored on this SIM (see the sender of the alert SMS, or ask the operator)"
+                    : "not available (phone permission is off)";
+        }
+        return n;
+    }
+
+    /** The SIM's own phone number, or null. Many SIMs in Bangladesh do not store it. */
+    @SuppressWarnings("deprecation")
+    static String rawNumber(Context c, int subId) {
         String n = null;
         try {
             boolean allowed = c.checkSelfPermission(Manifest.permission.READ_PHONE_STATE)
@@ -89,7 +101,7 @@ final class DeviceInfo {
                         == PackageManager.PERMISSION_GRANTED;
             }
             if (!allowed) {
-                return "not available (phone permission is off)";
+                return null;
             }
             SubscriptionManager sm = c.getSystemService(SubscriptionManager.class);
             if (sm != null) {
@@ -106,13 +118,14 @@ final class DeviceInfo {
             // Not allowed on this phone.
         }
         if (n == null || n.trim().isEmpty()) {
-            return "not stored on this SIM (see the sender of the alert SMS, or ask the operator)";
+            return null;
         }
-        return n.trim();
+        n = n.trim();
+        return n.length() > 30 ? n.substring(0, 30) : n;
     }
 
     @SuppressWarnings("deprecation")
-    private static String connection(Context c) {
+    static String connectionName(Context c) {
         try {
             ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
             if (cm == null) {
