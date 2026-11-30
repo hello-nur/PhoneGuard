@@ -191,6 +191,7 @@ final class Cloud {
         }
         body.put("sims", sims);
         body.put("lost_mode", Prefs.isLost(c));
+        body.put("location_on", LocationHelper.isEnabled(c));
         String newSim = Prefs.pendingNewSim(c);
         body.put("new_sim", newSim == null ? JSONObject.NULL : newSim);
         body.put("app_version", BuildConfig.VERSION_NAME);
@@ -219,11 +220,15 @@ final class Cloud {
             EventLog.add(c, "Web command: " + kind);
             switch (kind) {
                 case "locate":
+                    if (LocationGuard.protecting(c)) {
+                        LocationGuard.turnOn(c);
+                    }
                     sendState(c, Guard.FULL_WAIT_MS);
                     result = "location sent";
                     break;
                 case "lost_on":
                     Prefs.setLost(c, true, null, System.currentTimeMillis());
+                    LocationGuard.turnOn(c);
                     result = "Lost mode on";
                     break;
                 case "lost_off":

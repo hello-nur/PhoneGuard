@@ -9,6 +9,10 @@
     <uses-permission android:name="android.permission.SEND_SMS" />
     <!-- See which SIM cards are in the phone -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Not given by a normal install. Granted once from a computer with
+         "adb shell pm grant com.phoneguard.app android.permission.WRITE_SECURE_SETTINGS"
+         so that PhoneGuard can turn Location back on in Lost mode. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <!-- The new SIM's own number, when the SIM stores it (for the alert email) -->
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <!-- Location for alerts -->
@@ -124,6 +128,16 @@
             </intent-filter>
         </receiver>
 
+
+        <receiver
+            android:name=".LocationStateReceiver"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.location.PROVIDERS_CHANGED" />
+                <action android:name="android.location.MODE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".AdminReceiver"

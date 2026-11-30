@@ -22,6 +22,7 @@ final class Guard {
     static final String T_LOST_TICK = "lost_tick";
     static final String T_TEST = "test";
     static final String T_RESET_CODE = "reset_code";
+    static final String T_LOCATION_OFF = "location_off";
 
     /** How long to wait for a fresh GPS fix when we have time (service or job). */
     static final long FULL_WAIT_MS = 45_000L;
@@ -94,6 +95,7 @@ final class Guard {
             case T_SIM_ALERT: {
                 String carrier = t.getString(EXTRA_CARRIER, "unknown");
                 Notifs.showNewSim(c, carrier);
+                LocationGuard.turnOn(c);
                 Location l = LocationHelper.get(c, waitMs);
                 int n = SmsHelper.sendToContacts(c, sub, Messages.simAlert(c, carrier, l), null);
                 EventLog.add(c, "New-SIM alert sent to " + n + " contact(s). " + Messages.location(l));
@@ -123,6 +125,7 @@ final class Guard {
                 return;
             }
             case T_LOST_TICK: {
+                LocationGuard.turnOn(c);
                 Location l = LocationHelper.get(c, waitMs);
                 int n = SmsHelper.sendToContacts(c, -1, Messages.lostTick(c, l), Prefs.lostRequester(c));
                 EventLog.add(c, "Lost-mode update sent to " + n + " number(s). " + Messages.location(l));
@@ -149,6 +152,19 @@ final class Guard {
                                 + "The code works for 15 minutes.\n\n",
                         -1, l);
                 Cloud.event(c, "pin_reset", "Someone asked for a PIN reset code", l);
+                return;
+            }
+            case T_LOCATION_OFF: {
+                Location l = LocationHelper.get(c, 0L);
+                String when = new java.text.SimpleDateFormat("dd MMM HH:mm", java.util.Locale.US).format(new java.util.Date());
+                int n = SmsHelper.sendToContacts(c, -1, Messages.locationOff(c, when, l), null);
+                EventLog.add(c, "Location-off alert sent to " + n + " contact(s).");
+                email(c, "PhoneGuard ALERT: Location turned OFF on " + ownerName(c) + "'s phone",
+                        "Someone switched Location (GPS) off at " + when + " while the phone may be stolen.\n"
+                                + "ফোন চুরির সম্ভাবনার সময় কেউ " + when + " এ লোকেশন (জিপিএস) বন্ধ করেছে।\n\n"
+                                + "The last known location and the IP address below help the police.\n\n",
+                        -1, l);
+                Cloud.event(c, "location_off", "Location was switched off at " + when, l);
                 return;
             }
             case T_TEST: {

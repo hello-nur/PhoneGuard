@@ -105,6 +105,7 @@ final class Watch {
                 String id = String.valueOf(s.subId);
                 if (!known.contains(id) && !alerted.contains(id)) {
                     Prefs.markNewSim(c, id, s.carrier, System.currentTimeMillis());
+                    LocationGuard.requestOn(c);
                     EventLog.add(c, "NEW SIM detected: " + s.carrier + " (slot " + (s.slot + 1) + ")");
                     Bundle t = Guard.task(Guard.T_SIM_ALERT, s.subId, null);
                     t.putString(Guard.EXTRA_CARRIER, s.carrier);

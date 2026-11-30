@@ -149,6 +149,14 @@ public class MainActivity extends Activity {
                 web ? getString(R.string.web_connected_as, Prefs.cloudEmail(this)) : getString(R.string.web_not_connected),
                 null, v -> startActivity(new Intent(this, WebActivity.class))));
         extra.addView(Ui.divider(this));
+        boolean auto = LocationGuard.canTurnOn(this);
+        extra.addView(Ui.row(this, R.drawable.ic_place, auto ? Ui.OK : Ui.WARN, auto ? Ui.OK_BG : Ui.WARN_BG,
+                getString(R.string.extra_autoloc), getString(auto ? R.string.extra_autoloc_ready : R.string.extra_autoloc_sub),
+                null, v -> showAutoLocationHelp()));
+        extra.addView(Ui.divider(this));
+        extra.addView(Ui.row(this, R.drawable.ic_lock, Ui.INFO, Ui.INFO_BG,
+                getString(R.string.extra_qs), getString(R.string.extra_qs_sub), null, v -> showQuickSettingsHelp()));
+        extra.addView(Ui.divider(this));
         extra.addView(Ui.row(this, R.drawable.ic_account, Ui.INFO, Ui.INFO_BG,
                 getString(R.string.extra_google), getString(R.string.extra_google_sub), null,
                 v -> Ui.open(this, new Intent(Settings.ACTION_SYNC_SETTINGS))));
@@ -494,6 +502,49 @@ public class MainActivity extends Activity {
             }
         }
         openAppInfo();
+    }
+
+    private void showAutoLocationHelp() {
+        if (LocationGuard.canTurnOn(this)) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.extra_autoloc)
+                    .setMessage(R.string.autoloc_ready_text)
+                    .setPositiveButton(R.string.ok, null)
+                    .show();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.extra_autoloc)
+                .setMessage(getString(R.string.autoloc_steps, LocationGuard.GRANT_COMMAND))
+                .setPositiveButton(R.string.btn_copy_command, (d, w) -> {
+                    android.content.ClipboardManager cm = getSystemService(android.content.ClipboardManager.class);
+                    if (cm != null) {
+                        cm.setPrimaryClip(android.content.ClipData.newPlainText("adb", LocationGuard.GRANT_COMMAND));
+                        Ui.toast(this, getString(R.string.toast_copied));
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void showQuickSettingsHelp() {
+        String maker = Build.MANUFACTURER == null ? "" : Build.MANUFACTURER.toLowerCase(Locale.US);
+        int text;
+        if (maker.contains("samsung")) {
+            text = R.string.qs_samsung;
+        } else if (maker.contains("xiaomi") || maker.contains("redmi") || maker.contains("poco")) {
+            text = R.string.qs_xiaomi;
+        } else if (maker.contains("oneplus") || maker.contains("oppo") || maker.contains("realme")) {
+            text = R.string.qs_oppo;
+        } else {
+            text = R.string.qs_other;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.extra_qs)
+                .setMessage(text)
+                .setPositiveButton(R.string.btn_open_settings, (d, w) -> Ui.open(this, new Intent(Settings.ACTION_SETTINGS)))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     // ---------------- Tools ----------------

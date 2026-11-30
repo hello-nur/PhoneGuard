@@ -77,4 +77,9 @@ final class Messages {
                 + " (15 min). Give it ONLY to " + owner(c) + " in person or on a call you trust."
                 + " If they did not ask, the phone may be stolen. " + location(l);
     }
+
+    static String locationOff(Context c, String when, Location l) {
+        return "PhoneGuard ALERT: Location (GPS) was turned OFF on " + owner(c) + "'s phone at " + when
+                + ". Last known " + location(l) + imei(c);
+    }
 }

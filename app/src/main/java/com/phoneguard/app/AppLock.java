@@ -23,6 +23,18 @@ public class AppLock extends Application implements Application.ActivityLifecycl
     public void onCreate() {
         super.onCreate();
         registerActivityLifecycleCallbacks(this);
+        // Notice right away when Location is switched off while the app is running.
+        android.content.IntentFilter f = new android.content.IntentFilter(
+                android.location.LocationManager.PROVIDERS_CHANGED_ACTION);
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                registerReceiver(new LocationStateReceiver(), f, android.content.Context.RECEIVER_NOT_EXPORTED);
+            } else {
+                registerReceiver(new LocationStateReceiver(), f);
+            }
+        } catch (RuntimeException ignored) {
+            // The 15-minute check still covers it.
+        }
     }
 
     /** True when the PIN screen must be shown before PhoneGuard can be used. */

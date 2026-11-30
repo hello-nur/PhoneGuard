@@ -232,4 +232,20 @@
     <string name="alarm_stopped">Alarm stopped</string>
     <string name="banner_alarm">The alarm was started from the web dashboard. It stops by itself after 1 minute.</string>
     <string name="btn_stop_alarm">Stop the alarm</string>
+
+    <!-- Location guard -->
+    <string name="extra_autoloc">Turn Location on automatically</string>
+    <string name="extra_autoloc_sub">Needs a one-time setup with a computer</string>
+    <string name="extra_autoloc_ready">Ready: in Lost mode PhoneGuard turns Location back on</string>
+    <string name="autoloc_ready_text">Done. In Lost mode, or after a new SIM, PhoneGuard turns Location back on by itself if someone switches it off. If the app is removed and installed again, do the computer setup again.</string>
+    <string name="autoloc_steps">Android does not let apps turn Location on by themselves. A one-time computer setup allows PhoneGuard to do it in Lost mode:\n\n1. On this phone: Settings, About phone, tap Build number 7 times. Then in Developer options turn on USB debugging (on Xiaomi also USB debugging Security settings).\n2. Connect the phone to your Windows PC with a USB cable and allow the debugging question on the phone.\n3. On the PC, open a terminal and run:\nwinget install Google.PlatformTools\n4. Then run this command (tap Copy to copy it):\n%1$s\n5. Come back here: this item turns green. You can turn USB debugging off again.</string>
+    <string name="btn_copy_command">Copy command</string>
+    <string name="toast_copied">Copied</string>
+    <string name="extra_qs">Lock Quick Settings on the lock screen</string>
+    <string name="extra_qs_sub">So a thief cannot turn off Location, data or flight mode</string>
+    <string name="qs_samsung">Samsung: Settings, Lock screen and AOD (or Lock screen), turn on Lock network and security. Then a thief must unlock the phone to turn off mobile data, Wi-Fi, flight mode or Location.</string>
+    <string name="qs_xiaomi">Xiaomi, Redmi, POCO: Settings, Lock screen (or Passwords and security), turn off Show notification shade on the lock screen, or turn on Require unlock for control centre. Also turn on Find device in Settings, Mi account.</string>
+    <string name="qs_oppo">OnePlus, Oppo, Realme: Settings, Security (or Password and security), find Lock screen options and turn off Pull down quick settings on the lock screen / turn on Unlock to use quick settings. Names differ by version; search Settings for quick settings.</string>
+    <string name="qs_other">Open Settings and search for quick settings or lock screen. Turn on the option that requires unlocking the phone before Quick Settings can be used. On Android 15 and newer also turn on Theft protection in Google settings.</string>
+    <string name="btn_open_settings">Open Settings</string>
 </resources>

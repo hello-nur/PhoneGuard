@@ -46,6 +46,7 @@ final class Prefs {
     private static final String K_RESET_SENT = "reset_sent_times";
     private static final String K_CLOUD_URL = "cloud_url";
     private static final String K_API_DEFAULT = "api_default_url";
+    private static final String K_LOC_OFF_ALERTED = "location_off_alerted";
     private static final String K_CLOUD_TOKEN = "cloud_token";
     private static final String K_CLOUD_EMAIL = "cloud_email";
     private static final String K_CLOUD_DEVICE = "cloud_device";
@@ -335,6 +336,14 @@ final class Prefs {
     static void setPinHash(Context c, String pinHash, int len) {
         sp(c).edit().putString(K_PIN_HASH, pinHash).putInt(K_PIN_LEN, len)
                 .putInt(K_APP_FAILS, 0).putLong(K_APP_WAIT, 0L).commit();
+    }
+
+    static boolean locationOffAlerted(Context c) {
+        return sp(c).getBoolean(K_LOC_OFF_ALERTED, false);
+    }
+
+    static void setLocationOffAlerted(Context c, boolean v) {
+        sp(c).edit().putBoolean(K_LOC_OFF_ALERTED, v).commit();
     }
 
     // ---- App lock ----
