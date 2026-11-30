@@ -282,7 +282,7 @@
     <string name="notif_lost_text">Found it? Please call %1$s. The phone locks again each time it is unlocked.</string>
     <string name="notif_lost_text_plain">Found it? Please return it to the owner. The phone locks again each time it is unlocked.</string>
     <string name="notif_lost_prompt_title">Owner? Tap to enter your PhoneGuard PIN</string>
-    <string name="notif_lost_prompt_text">Within 10 seconds, or the phone locks again.</string>
+    <string name="notif_lost_prompt_text">Within 5 seconds, or the phone locks again. Missed it? Unlock again and tap quickly.</string>
     <string name="lost_screen_title">Lost mode is on</string>
     <string name="lost_screen_text">Right PIN. Turn Lost mode off to use the phone normally again. Keep it on if the phone is still missing.</string>
     <string name="btn_keep_lost">Keep Lost mode on</string>

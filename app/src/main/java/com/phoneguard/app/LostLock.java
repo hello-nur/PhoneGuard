@@ -13,7 +13,7 @@ import android.os.Build;
  */
 final class LostLock {
     /** Time after an unlock to reach the PhoneGuard PIN screen. */
-    static final long ENTER_PIN_MS = 10_000L;
+    static final long ENTER_PIN_MS = 5_000L;
     /** Time after leaving the PIN screen (without the right PIN) before the phone locks. */
     static final long LEAVE_MS = 3_000L;
 

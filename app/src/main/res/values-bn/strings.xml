@@ -282,7 +282,7 @@
     <string name="notif_lost_text">পেয়েছেন? দয়া করে %1$s নম্বরে কল করুন। প্রতিবার লক খুললে ফোনটি আবার লক হয়ে যাবে।</string>
     <string name="notif_lost_text_plain">পেয়েছেন? দয়া করে মালিককে ফেরত দিন। প্রতিবার লক খুললে ফোনটি আবার লক হয়ে যাবে।</string>
     <string name="notif_lost_prompt_title">আপনি মালিক? ফোন রক্ষা পিন দিতে চাপুন</string>
-    <string name="notif_lost_prompt_text">১০ সেকেন্ডের মধ্যে, নইলে ফোন আবার লক হবে।</string>
+    <string name="notif_lost_prompt_text">৫ সেকেন্ডের মধ্যে, নইলে ফোন আবার লক হবে। মিস করলে আবার লক খুলে দ্রুত চাপুন।</string>
     <string name="lost_screen_title">লস্ট মোড চালু</string>
     <string name="lost_screen_text">পিন ঠিক আছে। ফোন আবার স্বাভাবিকভাবে ব্যবহার করতে লস্ট মোড বন্ধ করুন। ফোন এখনও হারানো থাকলে চালু রাখুন।</string>
     <string name="btn_keep_lost">লস্ট মোড চালু রাখুন</string>
